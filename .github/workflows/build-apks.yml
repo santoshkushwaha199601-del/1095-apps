@@ -1,4 +1,3 @@
-
 name: Build 1095 Leadership & Human Performance APKs
 
 on:
@@ -31,12 +30,18 @@ jobs:
           mkdir -p build_app1/www/content
           cp -r "$APP_DIR"/* build_app1/www/
           rm -f build_app1/www/capacitor.config.json build_app1/www/README.md build_app1/www/keep.txt
-          if [ -f "l02_global_scm_wave2.json" ]; then
-            cp l02_global_scm_wave2.json build_app1/www/content/
+
+          PACK_FILE=$(ls -t leadership_wave2_wave3*.json 2>/dev/null | head -n 1)
+          if [ -n "$PACK_FILE" ]; then
+            echo "Using curriculum pack: $PACK_FILE"
+            cp "$PACK_FILE" build_app1/www/content/leadership_wave2_wave3.json
           fi
+
+          UPGRADE_SCRIPT=$(ls -t platform_upgrade*.py 2>/dev/null | head -n 1)
           cd build_app1
-          if [ -f "../platform_upgrade.py" ]; then
-            python3 ../platform_upgrade.py www/index.html leadership
+          if [ -n "$UPGRADE_SCRIPT" ]; then
+            echo "Using upgrade script: $UPGRADE_SCRIPT"
+            python3 "../$UPGRADE_SCRIPT" www/index.html leadership
           fi
 
           npm init -y
@@ -62,9 +67,11 @@ jobs:
           mkdir -p build_app2/www
           cp -r "$APP_DIR"/* build_app2/www/
           rm -f build_app2/www/capacitor.config.json build_app2/www/README.md build_app2/www/keep.txt
+
+          UPGRADE_SCRIPT=$(ls -t platform_upgrade*.py 2>/dev/null | head -n 1)
           cd build_app2
-          if [ -f "../platform_upgrade.py" ]; then
-            python3 ../platform_upgrade.py www/index.html human_performance
+          if [ -n "$UPGRADE_SCRIPT" ]; then
+            python3 "../$UPGRADE_SCRIPT" www/index.html human_performance
           fi
 
           npm init -y
@@ -95,3 +102,4 @@ jobs:
         with:
           name: 1095-Human-Performance-debug-apk
           path: build_app2/android/app/build/outputs/apk/debug/app-debug.apk
+          
