@@ -28,14 +28,17 @@ jobs:
       - name: Build App 1 - 1095 Leadership Journey APK
         run: |
           APP_DIR=$(find . -maxdepth 3 -type d -name "1095_leadership_journey" | head -n 1)
-          mkdir -p build_app1/www
+          mkdir -p build_app1/www/content
           cp -r "$APP_DIR"/* build_app1/www/
           rm -f build_app1/www/capacitor.config.json build_app1/www/README.md build_app1/www/keep.txt
-          if [ -f "platform_upgrade.py" ]; then
-            python3 platform_upgrade.py build_app1/www/index.html leadership
+          if [ -f "l02_global_scm_wave2.json" ]; then
+            cp l02_global_scm_wave2.json build_app1/www/content/
+          fi
+          cd build_app1
+          if [ -f "../platform_upgrade.py" ]; then
+            python3 ../platform_upgrade.py www/index.html leadership
           fi
 
-          cd build_app1
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
 
@@ -59,11 +62,11 @@ jobs:
           mkdir -p build_app2/www
           cp -r "$APP_DIR"/* build_app2/www/
           rm -f build_app2/www/capacitor.config.json build_app2/www/README.md build_app2/www/keep.txt
-          if [ -f "platform_upgrade.py" ]; then
-            python3 platform_upgrade.py build_app2/www/index.html human_performance
+          cd build_app2
+          if [ -f "../platform_upgrade.py" ]; then
+            python3 ../platform_upgrade.py www/index.html human_performance
           fi
 
-          cd build_app2
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
 
