@@ -1,0 +1,344 @@
+{
+  "meta": {
+    "app": "1095 — The Leadership Journey",
+    "version": "2.0.0-wave2",
+    "provenance": "REFERENCE STUDY MATERIAL",
+    "review_status": "Editorial QA",
+    "disclaimer": "Supplementary reference study material. Distinct from official SMU BBA syllabus records."
+  },
+  "academies": [
+    {
+      "id": "L02",
+      "code": "Academy 02",
+      "title": "Global Supply Chain Management",
+      "provenance": "REFERENCE STUDY MATERIAL",
+      "review_status": "Editorial QA",
+      "overview": "End-to-end supply chain architecture, network design, demand planning, inventory optimization, transportation & Incoterms, and supply chain risk management.",
+      "modules": [
+        {
+          "id": "L02-M01",
+          "title": "Module 1: Supply Chain Strategy, Fit & Network Design",
+          "topics": [
+            {
+              "id": "L02-M01-T01",
+              "title": "Strategic Fit & Responsiveness vs. Efficiency Frontier",
+              "lessons": [
+                {
+                  "id": "L02-M01-T01-L01",
+                  "title": "Achieving Strategic Fit & Balancing Cost vs. Responsiveness",
+                  "study_time": "25 mins",
+                  "provenance": "REFERENCE STUDY MATERIAL",
+                  "review_status": "Editorial QA",
+                  "objectives": [
+                    "Map implied demand uncertainty across product categories.",
+                    "Position a supply chain along the Cost-Responsiveness Efficient Frontier.",
+                    "Align facilities, inventory, transportation, and information drivers with competitive strategy."
+                  ],
+                  "theory": [
+                    "Strategic fit requires aligning a company's competitive strategy (what customer priorities it targets) with its supply chain capabilities (how efficiently or responsively it fulfills demand).",
+                    "Products with predictable demand (e.g., staple commodities) have low implied demand uncertainty and require an efficiency-focused supply chain. Innovative or seasonal products with volatile demand have high implied uncertainty and require a responsiveness-focused supply chain.",
+                    "Six core supply chain drivers govern performance: three logistical drivers (Facilities, Inventory, Transportation) and three cross-functional drivers (Information, Sourcing, Pricing)."
+                  ],
+                  "diagram_svg": "<svg viewBox='0 0 600 220' width='100%' xmlns='http://www.w3.org/2000/svg' style='background:#0b132b;border-radius:10px;border:1px solid #2b3a67'><text x='20' y='26' fill='#f4c95d' font-size='14' font-weight='bold'>Cost-Responsiveness Efficient Frontier</text><line x1='60' y1='180' x2='550' y2='180' stroke='#94a3b8' stroke-width='2'/><line x1='60' y1='45' x2='60' y2='180' stroke='#94a3b8' stroke-width='2'/><text x='240' y='205' fill='#cbd5e1' font-size='12'>Cost (Low → High)</text><text x='15' y='125' fill='#cbd5e1' font-size='12' transform='rotate(-90 15,125)'>Responsiveness</text><path d='M 95 165 Q 210 75 510 55' fill='none' stroke='#38bdf8' stroke-width='3'/><circle cx='125' cy='148' r='6' fill='#10b981'/><text x='138' y='152' fill='#e2e8f0' font-size='11'>Efficient SC (Staples / Bulk)</text><circle cx='430' cy='62' r='6' fill='#f4c95d'/><text x='320' y='84' fill='#e2e8f0' font-size='11'>Responsive SC (Fast Fashion / Express)</text></svg>",
+                  "formulas": [
+                    {
+                      "name": "Cash-to-Cash (C2C) Cycle Time",
+                      "expression": "C2C = DIO + DSO - DPO",
+                      "variables": "DIO = Days Inventory Outstanding (days); DSO = Days Sales Outstanding (days); DPO = Days Payable Outstanding (days).",
+                      "assumptions": "Assumes steady-state working capital turnover over a uniform accounting period."
+                    }
+                  ],
+                  "worked_example": {
+                    "scenario": "A retail chain holds inventory for an average of 32 days (DIO), collects receivables in 14 days (DSO), and pays suppliers in 40 days (DPO).",
+                    "steps": [
+                      "Step 1: Identify inputs: DIO = 32 days, DSO = 14 days, DPO = 40 days.",
+                      "Step 2: Apply C2C formula: C2C = 32 + 14 - 40 = 6 days.",
+                      "Interpretation: Working capital is tied up for 6 days per operating cycle. Reducing DIO to 24 days turns C2C negative (-2 days), generating cash ahead of supplier payouts."
+                    ]
+                  },
+                  "decision_rules": [
+                    "When implied demand uncertainty rises, shift buffer capacity from finished-goods stock toward flexible manufacturing or faster transport.",
+                    "Never pursue lowest unit transport cost if stockout penalties exceed freight savings."
+                  ],
+                  "common_mistakes": [
+                    "Optimizing each warehouse or procurement metric in isolation (local optimization) rather than total landed cost.",
+                    "Applying a single supply chain model across both high-volume staples and erratic long-tail SKUs."
+                  ],
+                  "key_terms": [
+                    "Strategic Fit",
+                    "Implied Demand Uncertainty",
+                    "Efficient Frontier",
+                    "Cash-to-Cash Cycle"
+                  ],
+                  "recap": "Strategic fit matches supply chain responsiveness to demand uncertainty using the six logistical and cross-functional drivers.",
+                  "references": [
+                    "Chopra, S., & Meindl, P. — Supply Chain Management: Strategy, Planning, and Operation",
+                    "ASCM / APICS CSCP Body of Knowledge"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "L02-M01-T02",
+              "title": "Distribution Network Design & Center-of-Gravity Modeling",
+              "lessons": [
+                {
+                  "id": "L02-M01-T02-L01",
+                  "title": "Facility Location & Center-of-Gravity Method",
+                  "study_time": "30 mins",
+                  "provenance": "REFERENCE STUDY MATERIAL",
+                  "review_status": "Editorial QA",
+                  "objectives": [
+                    "Compare hub-and-spoke, direct-shipping, and milk-run distribution models.",
+                    "Compute optimal warehouse coordinates using the volume-weighted Center-of-Gravity method."
+                  ],
+                  "theory": [
+                    "Facility location decisions lock in fixed capital and transportation distances for years. Adding regional warehouses reduces outbound delivery lead time and outbound freight cost, but increases facility overhead, inbound freight, and aggregate safety stock.",
+                    "The Center-of-Gravity method finds a single initial warehouse coordinate that minimizes ton-kilometer outbound transport cost across demand nodes."
+                  ],
+                  "diagram_svg": "<svg viewBox='0 0 600 200' width='100%' xmlns='http://www.w3.org/2000/svg' style='background:#0b132b;border-radius:10px;border:1px solid #2b3a67'><text x='20' y='26' fill='#f4c95d' font-size='14' font-weight='bold'>Hub-and-Spoke Distribution Topology</text><rect x='40' y='75' width='110' height='45' rx='8' fill='#1e293b' stroke='#38bdf8'/><text x='58' y='102' fill='#f8fafc' font-size='12'>Central Plant</text><rect x='245' y='75' width='110' height='45' rx='8' fill='#1e293b' stroke='#f4c95d'/><text x='260' y='102' fill='#f4c95d' font-size='12'>Regional Hub</text><line x1='150' y1='97' x2='245' y2='97' stroke='#38bdf8' stroke-width='2'/><rect x='445' y='30' width='115' height='36' rx='6' fill='#1e293b' stroke='#10b981'/><text x='462' y='52' fill='#e2e8f0' font-size='11'>Store Cluster A</text><rect x='445' y='82' width='115' height='36' rx='6' fill='#1e293b' stroke='#10b981'/><text x='462' y='104' fill='#e2e8f0' font-size='11'>Store Cluster B</text><rect x='445' y='134' width='115' height='36' rx='6' fill='#1e293b' stroke='#10b981'/><text x='462' y='156' fill='#e2e8f0' font-size='11'>Store Cluster C</text><line x1='355' y1='97' x2='445' y2='48' stroke='#10b981' stroke-width='2'/><line x1='355' y1='97' x2='445' y2='100' stroke='#10b981' stroke-width='2'/><line x1='355' y1='97' x2='445' y2='152' stroke='#10b981' stroke-width='2'/></svg>",
+                  "formulas": [
+                    {
+                      "name": "Center-of-Gravity Coordinates (Cx, Cy)",
+                      "expression": "Cx = sum(Di * Ri * Xi) / sum(Di * Ri) ; Cy = sum(Di * Ri * Yi) / sum(Di * Ri)",
+                      "variables": "Di = Demand volume at market i (units or tons); Ri = Transport rate per unit-distance; (Xi, Yi) = Planar coordinates of market i.",
+                      "assumptions": "Assumes straight-line Euclidean transport cost and ignores zoning, land cost, and road curvature."
+                    }
+                  ],
+                  "worked_example": {
+                    "scenario": "Three store clusters have equal freight rates (R=1): Cluster A at (10, 20) with demand 500 tons; Cluster B at (40, 60) with demand 300 tons; Cluster C at (70, 30) with demand 200 tons.",
+                    "steps": [
+                      "Step 1: Total weighted demand = 500 + 300 + 200 = 1,000 tons.",
+                      "Step 2: Cx = [(500*10) + (300*40) + (200*70)] / 1,000 = (5,000 + 12,000 + 14,000) / 1,000 = 31.0.",
+                      "Step 3: Cy = [(500*20) + (300*60) + (200*30)] / 1,000 = (10,000 + 18,000 + 6,000) / 1,000 = 34.0.",
+                      "Result: Optimal initial hub coordinate is (31.0, 34.0), then adjusted to nearest highway/industrial zone."
+                    ]
+                  },
+                  "decision_rules": [
+                    "Use direct shipping for full-truckload (FTL) high-volume items; use cross-docking or regional hubs for LTL multi-SKU consolidation."
+                  ],
+                  "common_mistakes": [
+                    "Using unweighted geographic midpoints instead of volume- and freight-rate-weighted coordinates."
+                  ],
+                  "key_terms": [
+                    "Center-of-Gravity",
+                    "Hub-and-Spoke",
+                    "Cross-Docking",
+                    "Risk Pooling"
+                  ],
+                  "recap": "Network design balances facility overhead and inventory holding costs against outbound transportation speed and cost.",
+                  "references": [
+                    "Ballou, R. H. — Business Logistics / Supply Chain Management"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L02-M02",
+          "title": "Module 2: Demand Forecasting & The Bullwhip Effect",
+          "topics": [
+            {
+              "id": "L02-M02-T01",
+              "title": "Forecast Error Metrics & Bullwhip Mitigation",
+              "lessons": [
+                {
+                  "id": "L02-M02-T01-L01",
+                  "title": "Measuring Forecast Accuracy (MAPE, MAD, Bias) & Taming the Bullwhip Effect",
+                  "study_time": "30 mins",
+                  "provenance": "REFERENCE STUDY MATERIAL",
+                  "review_status": "Editorial QA",
+                  "objectives": [
+                    "Calculate MAD, MAPE, and Tracking Signal to monitor forecast bias.",
+                    "Diagnose the four behavioral and operational causes of the Bullwhip Effect."
+                  ],
+                  "theory": [
+                    "Every forecast has two error components: random noise and systematic bias. Bias occurs when forecasts consistently overshoot or undershoot actual demand.",
+                    "The Bullwhip Effect describes how small fluctuations in end-consumer retail demand amplify into massive order swings upstream across wholesalers, factories, and raw-material suppliers due to batch ordering, price promotions, rationing games, and independent stage-by-stage forecasting."
+                  ],
+                  "diagram_svg": "<svg viewBox='0 0 600 200' width='100%' xmlns='http://www.w3.org/2000/svg' style='background:#0b132b;border-radius:10px;border:1px solid #2b3a67'><text x='20' y='26' fill='#f4c95d' font-size='14' font-weight='bold'>Bullwhip Effect: Order Variance Amplification Upstream</text><polyline points='30,120 70,112 110,126 150,115' fill='none' stroke='#10b981' stroke-width='3'/><text x='30' y='155' fill='#6ee7b7' font-size='11'>Retail POS (±8%)</text><polyline points='190,120 230,92 270,145 310,88' fill='none' stroke='#38bdf8' stroke-width='3'/><text x='190' y='168' fill='#7dd3fc' font-size='11'>Distributor (±25%)</text><polyline points='360,120 410,52 460,175 520,45' fill='none' stroke='#f43f5e' stroke-width='3'/><text x='370' y='188' fill='#fda4af' font-size='11'>Factory Orders (±65%)</text></svg>",
+                  "formulas": [
+                    {
+                      "name": "Mean Absolute Percentage Error (MAPE)",
+                      "expression": "MAPE = (100 / n) * sum( |At - Ft| / At )",
+                      "variables": "At = Actual demand in period t (units); Ft = Forecast demand in period t (units); n = Number of periods.",
+                      "assumptions": "Undefined if At = 0; skews high on very low-volume intermittent SKUs."
+                    },
+                    {
+                      "name": "Tracking Signal (TS)",
+                      "expression": "TS = sum(At - Ft) / MAD",
+                      "variables": "sum(At - Ft) = Cumulative forecast error; MAD = Mean Absolute Deviation.",
+                      "assumptions": "Acceptable control limits typically ±4 to ±6 MADs; exceeding limits signals systematic bias."
+                    }
+                  ],
+                  "worked_example": {
+                    "scenario": "Over 3 weeks, Actual vs. Forecast demand is: W1 (100 vs 90), W2 (120 vs 100), W3 (80 vs 95).",
+                    "steps": [
+                      "Step 1: Absolute errors: |100-90|=10, |120-100|=20, |80-95|=15. MAD = (10+20+15)/3 = 15 units.",
+                      "Step 2: Percentage errors: 10/100=10%, 20/120=16.67%, 15/80=18.75%. MAPE = (10 + 16.67 + 18.75)/3 = 15.14%.",
+                      "Step 3: Cumulative error = (+10) + (+20) + (-15) = +15. Tracking Signal = +15 / 15 = +1.0 (within control)."
+                    ]
+                  },
+                  "decision_rules": [
+                    "Share live Point-of-Sale (POS) data upstream and use Everyday Low Pricing (EDLP) to suppress forward-buying spikes."
+                  ],
+                  "common_mistakes": [
+                    "Using MAPE on intermittent/zero-demand spare parts (use WAPE or MASE instead)."
+                  ],
+                  "key_terms": [
+                    "Bullwhip Effect",
+                    "MAPE",
+                    "MAD",
+                    "Tracking Signal",
+                    "CPFR"
+                  ],
+                  "recap": "Tracking both error magnitude (MAPE/MAD) and directional bias (Tracking Signal) prevents upstream bullwhip distortion.",
+                  "references": [
+                    "Lee, H. L., Padmanabhan, V., & Whang, S. — The Bullwhip Effect in Supply Chains"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L02-M03",
+          "title": "Module 3: Inventory Optimization (EOQ, Safety Stock & ROP)",
+          "topics": [
+            {
+              "id": "L02-M03-T01",
+              "title": "Cycle Stock, Safety Stock & Reorder Point Calculations",
+              "lessons": [
+                {
+                  "id": "L02-M03-T01-L01",
+                  "title": "Economic Order Quantity (EOQ), Safety Stock & Reorder Point (ROP)",
+                  "study_time": "35 mins",
+                  "provenance": "REFERENCE STUDY MATERIAL",
+                  "review_status": "Editorial QA",
+                  "objectives": [
+                    "Compute optimal lot size (EOQ) balancing ordering cost against holding cost.",
+                    "Calculate Safety Stock and Reorder Point under uncertain demand and lead time."
+                  ],
+                  "theory": [
+                    "Cycle inventory exists to exploit economies of scale in ordering, manufacturing, or transport. Increasing order quantity Q reduces annual ordering cost (D/Q * S) but increases average cycle inventory (Q/2) and annual holding cost (Q/2 * H).",
+                    "Safety stock buffers against demand variability and supplier lead-time variability during replenishment."
+                  ],
+                  "diagram_svg": "<svg viewBox='0 0 600 210' width='100%' xmlns='http://www.w3.org/2000/svg' style='background:#0b132b;border-radius:10px;border:1px solid #2b3a67'><text x='20' y='26' fill='#f4c95d' font-size='14' font-weight='bold'>Sawtooth Inventory Cycle, ROP & Safety Stock</text><line x1='50' y1='175' x2='560' y2='175' stroke='#94a3b8' stroke-width='2'/><line x1='50' y1='40' x2='50' y2='175' stroke='#94a3b8' stroke-width='2'/><rect x='50' y='140' width='510' height='35' fill='rgba(16,185,129,0.16)'/><line x1='50' y1='140' x2='560' y2='140' stroke='#10b981' stroke-dasharray='5,4'/><text x='420' y='162' fill='#6ee7b7' font-size='11'>Safety Stock Buffer (SS)</text><line x1='50' y1='105' x2='560' y2='105' stroke='#f4c95d' stroke-dasharray='4,4'/><text x='420' y='98' fill='#f4c95d' font-size='11'>Reorder Point (ROP)</text><polyline points='50,55 210,140 210,55 370,140 370,55 530,140' fill='none' stroke='#38bdf8' stroke-width='3'/></svg>",
+                  "formulas": [
+                    {
+                      "name": "Economic Order Quantity (EOQ)",
+                      "expression": "EOQ = sqrt( (2 * D * S) / H )",
+                      "variables": "D = Annual demand (units/yr); S = Fixed ordering/setup cost ($/order); H = Annual holding cost per unit ($/unit/yr).",
+                      "assumptions": "Constant demand rate, fixed lead time, no quantity discounts, instantaneous replenishment."
+                    },
+                    {
+                      "name": "Safety Stock (Combined Demand & Lead Time Uncertainty)",
+                      "expression": "SS = Z * sqrt( (L * sigma_d^2) + (d_avg^2 * sigma_L^2) )",
+                      "variables": "Z = Service level z-score (e.g., 1.65 for 95%); L = Avg lead time (days); sigma_d = Daily demand std dev; d_avg = Avg daily demand; sigma_L = Lead time std dev (days).",
+                      "assumptions": "Independent, normally distributed daily demand and supplier lead time."
+                    },
+                    {
+                      "name": "Reorder Point (ROP)",
+                      "expression": "ROP = (d_avg * L) + SS",
+                      "variables": "d_avg * L = Expected demand during lead time; SS = Safety stock.",
+                      "assumptions": "Continuous inventory position review."
+                    }
+                  ],
+                  "worked_example": {
+                    "scenario": "Annual demand D = 12,000 units (d_avg = 40/day over 300 days), S = $50/order, H = $3/unit/yr, L = 5 days, sigma_d = 8 units/day, sigma_L = 1 day, target service level 95% (Z = 1.65).",
+                    "steps": [
+                      "Step 1 (EOQ): sqrt((2 * 12,000 * 50) / 3) = sqrt(400,000) = 632.46 ≈ 633 units.",
+                      "Step 2 (SS): 1.65 * sqrt((5 * 8^2) + (40^2 * 1^2)) = 1.65 * sqrt(320 + 1,600) = 1.65 * 43.82 = 72.3 ≈ 73 units.",
+                      "Step 3 (ROP): (40 * 5) + 73 = 200 + 73 = 273 units. Place order of 633 units whenever inventory position drops to 273 units."
+                    ]
+                  },
+                  "decision_rules": [
+                    "Reducing supplier lead-time variance (sigma_L) often cuts required safety stock more sharply than reducing demand variance."
+                  ],
+                  "common_mistakes": [
+                    "Mixing annual demand D with daily holding cost, or forgetting open purchase orders on order when checking ROP."
+                  ],
+                  "key_terms": [
+                    "EOQ",
+                    "Safety Stock",
+                    "Reorder Point",
+                    "Cycle Service Level",
+                    "Inventory Position"
+                  ],
+                  "recap": "EOQ sets optimal replenishment batch size, while Safety Stock and ROP protect service levels against demand and lead-time uncertainty.",
+                  "references": [
+                    "Silver, E. A., Pyke, D. F., & Thomas, D. J. — Inventory and Production Management in Supply Chains"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L02-M04",
+          "title": "Module 4: Global Logistics, Incoterms & Risk Resilience",
+          "topics": [
+            {
+              "id": "L02-M04-T01",
+              "title": "Incoterms 2020 & Supply Chain Risk Mitigation",
+              "lessons": [
+                {
+                  "id": "L02-M04-T01-L01",
+                  "title": "Incoterms 2020 Risk Transfer & Dual-Sourcing Resilience",
+                  "study_time": "25 mins",
+                  "provenance": "REFERENCE STUDY MATERIAL",
+                  "review_status": "Editorial QA",
+                  "objectives": [
+                    "Distinguish cost transfer vs. risk transfer across EXW, FCA, FOB, CIF, and DDP.",
+                    "Apply Time-to-Recover (TTR) and Time-to-Survive (TTS) to evaluate supply disruptions."
+                  ],
+                  "theory": [
+                    "Incoterms 2020 define the exact point where delivery occurs, risk of loss transfers from seller to buyer, and who pays export/import customs, main carriage, and cargo insurance. Note: under CIF and CIP, risk transfers at origin/shipment even though the seller pays main freight.",
+                    "Supply chain resilience compares Time-to-Survive (TTS — how long existing inventory and alternate capacity can cover demand during a disruption) against Time-to-Recover (TTR — how long a disrupted node takes to restore full output)."
+                  ],
+                  "diagram_svg": "<svg viewBox='0 0 600 185' width='100%' xmlns='http://www.w3.org/2000/svg' style='background:#0b132b;border-radius:10px;border:1px solid #2b3a67'><text x='20' y='26' fill='#f4c95d' font-size='14' font-weight='bold'>Incoterms 2020: Seller vs. Buyer Responsibility Spectrum</text><rect x='30' y='55' width='95' height='42' rx='6' fill='#1e293b' stroke='#94a3b8'/><text x='52' y='80' fill='#f8fafc' font-size='12'>EXW</text><rect x='140' y='55' width='95' height='42' rx='6' fill='#1e293b' stroke='#38bdf8'/><text x='162' y='80' fill='#f8fafc' font-size='12'>FCA / FOB</text><rect x='250' y='55' width='115' height='42' rx='6' fill='#1e293b' stroke='#f4c95d'/><text x='272' y='80' fill='#f4c95d' font-size='12'>CIF / CIP</text><rect x='380' y='55' width='95' height='42' rx='6' fill='#1e293b' stroke='#10b981'/><text x='402' y='80' fill='#f8fafc' font-size='12'>DAP</text><rect x='490' y='55' width='80' height='42' rx='6' fill='#1e293b' stroke='#f43f5e'/><text x='512' y='80' fill='#f8fafc' font-size='12'>DDP</text><text x='30' y='130' fill='#cbd5e1' font-size='11'>← Minimum Seller Obligation (Buyer handles export/freight) | Maximum Seller Obligation (Delivered Duty Paid) →</text></svg>",
+                  "formulas": [
+                    {
+                      "name": "Disruption Exposure Gap",
+                      "expression": "Exposure Gap = max(0, TTR - TTS)",
+                      "variables": "TTR = Time-to-Recover (days); TTS = Time-to-Survive (days).",
+                      "assumptions": "If TTR > TTS, stockouts and lost sales occur during the gap window."
+                    }
+                  ],
+                  "worked_example": {
+                    "scenario": "A Tier-1 packaging supplier requires TTR = 28 days after a flood. Your finished goods + raw buffer covers TTS = 18 days.",
+                    "steps": [
+                      "Step 1: Exposure Gap = 28 - 18 = 10 days of unserved customer demand.",
+                      "Step 2: Qualifying a secondary regional supplier able to ramp 50% volume within 14 days cuts effective TTR below TTS, eliminating stockout exposure."
+                    ]
+                  },
+                  "decision_rules": [
+                    "Prefer FCA over EXW for international container shipments so the seller handles export clearance.",
+                    "Use FOB/CIF only for port-to-port bulk/breakbulk sea freight; use FCA/CPT/CIP for containerized or multimodal shipments."
+                  ],
+                  "common_mistakes": [
+                    "Assuming CIF means the seller bears transit risk until the destination port (risk transfers when loaded on board at port of shipment)."
+                  ],
+                  "key_terms": [
+                    "Incoterms 2020",
+                    "FCA",
+                    "CIF",
+                    "DDP",
+                    "Time-to-Survive (TTS)",
+                    "Time-to-Recover (TTR)"
+                  ],
+                  "recap": "Selecting accurate Incoterms prevents customs/insurance disputes, while keeping TTS >= TTR protects against supply shocks.",
+                  "references": [
+                    "International Chamber of Commerce (ICC) — Incoterms 2020 Rules",
+                    "Simchi-Levi, D. — Operations Rules"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
