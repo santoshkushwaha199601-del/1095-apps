@@ -28,10 +28,12 @@ jobs:
       - name: Build App 1 - 1095 Leadership Journey APK
         run: |
           APP_DIR=$(find . -maxdepth 3 -type d -name "1095_leadership_journey" | head -n 1)
-          echo "Found Leadership dir: $APP_DIR"
           mkdir -p build_app1/www
           cp -r "$APP_DIR"/* build_app1/www/
           rm -f build_app1/www/capacitor.config.json build_app1/www/README.md build_app1/www/keep.txt
+          if [ -f "platform_upgrade.py" ]; then
+            python3 platform_upgrade.py build_app1/www/index.html leadership
+          fi
 
           cd build_app1
           npm init -y
@@ -54,10 +56,12 @@ jobs:
       - name: Build App 2 - 1095 Human Performance Journey APK
         run: |
           APP_DIR=$(find . -maxdepth 3 -type d -name "1095_human_performance" | head -n 1)
-          echo "Found Human Performance dir: $APP_DIR"
           mkdir -p build_app2/www
           cp -r "$APP_DIR"/* build_app2/www/
           rm -f build_app2/www/capacitor.config.json build_app2/www/README.md build_app2/www/keep.txt
+          if [ -f "platform_upgrade.py" ]; then
+            python3 platform_upgrade.py build_app2/www/index.html human_performance
+          fi
 
           cd build_app2
           npm init -y
