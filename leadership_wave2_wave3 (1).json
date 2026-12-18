@@ -1,0 +1,371 @@
+{
+  "meta": {
+    "app": "1095 — The Leadership Journey",
+    "version": "3.0.0-wave2-wave3",
+    "provenance": "REFERENCE STUDY MATERIAL",
+    "review_status": "Editorial QA",
+    "disclaimer": "Supplementary reference study material across L02-L05. Distinct from official SMU BBA syllabus records."
+  },
+  "academies": [
+    {
+      "id": "L02",
+      "code": "Academy 02",
+      "title": "Global Supply Chain Management",
+      "provenance": "REFERENCE STUDY MATERIAL",
+      "review_status": "Editorial QA",
+      "overview": "End-to-end supply chain architecture, network design, demand planning, inventory optimization, transportation & Incoterms, and supply chain risk management.",
+      "modules": [
+        {
+          "id": "L02-M01",
+          "title": "Module 1: Supply Chain Strategy, Fit & Network Design",
+          "topics": [
+            {
+              "id": "L02-M01-T01",
+              "title": "Strategic Fit & Cash-to-Cash Cycle",
+              "lessons": [
+                {
+                  "id": "L02-M01-T01-L01",
+                  "title": "Achieving Strategic Fit & Cash-to-Cash (C2C) Cycle Time",
+                  "study_time": "25 mins",
+                  "provenance": "REFERENCE STUDY MATERIAL",
+                  "review_status": "Editorial QA",
+                  "objectives": [
+                    "Align supply chain responsiveness with implied demand uncertainty.",
+                    "Compute and interpret Cash-to-Cash (C2C) working capital cycle time."
+                  ],
+                  "theory": [
+                    "Strategic fit aligns competitive strategy with supply chain capabilities across three logistical drivers (Facilities, Inventory, Transportation) and three cross-functional drivers (Information, Sourcing, Pricing).",
+                    "Predictable staples require an efficient supply chain; volatile or seasonal products require a responsive supply chain."
+                  ],
+                  "diagram_svg": "<svg viewBox='0 0 600 200' width='100%' xmlns='http://www.w3.org/2000/svg' style='background:#0b132b;border-radius:10px;border:1px solid #2b3a67'><text x='20' y='26' fill='#f4c95d' font-size='14' font-weight='bold'>Cost-Responsiveness Efficient Frontier</text><line x1='60' y1='165' x2='550' y2='165' stroke='#94a3b8' stroke-width='2'/><line x1='60' y1='45' x2='60' y2='165' stroke='#94a3b8' stroke-width='2'/><path d='M 95 150 Q 210 70 510 52' fill='none' stroke='#38bdf8' stroke-width='3'/><circle cx='125' cy='135' r='6' fill='#10b981'/><text x='138' y='140' fill='#e2e8f0' font-size='11'>Efficient SC (Staples)</text><circle cx='430' cy='58' r='6' fill='#f4c95d'/><text x='320' y='80' fill='#e2e8f0' font-size='11'>Responsive SC (Express)</text></svg>",
+                  "formulas": [
+                    {
+                      "name": "Cash-to-Cash (C2C) Cycle Time",
+                      "expression": "C2C = DIO + DSO - DPO",
+                      "variables": "DIO = Days Inventory Outstanding; DSO = Days Sales Outstanding; DPO = Days Payable Outstanding (all in days).",
+                      "assumptions": "Assumes steady-state working capital turnover."
+                    }
+                  ],
+                  "worked_example": {
+                    "scenario": "A retail chain has DIO = 32 days, DSO = 14 days, and DPO = 40 days.",
+                    "steps": [
+                      "C2C = 32 + 14 - 40 = 6 days.",
+                      "Cutting DIO to 24 days yields C2C = -2 days (negative working capital cycle)."
+                    ]
+                  },
+                  "decision_rules": [
+                    "Match buffer capacity to demand volatility rather than pursuing lowest unit freight alone."
+                  ],
+                  "common_mistakes": [
+                    "Optimizing warehouse or freight cost in isolation instead of total landed cost."
+                  ],
+                  "key_terms": [
+                    "Strategic Fit",
+                    "Efficient Frontier",
+                    "Cash-to-Cash Cycle"
+                  ],
+                  "recap": "Strategic fit matches supply chain responsiveness to demand uncertainty while minimizing working capital lockup.",
+                  "references": [
+                    "Chopra & Meindl — Supply Chain Management"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L02-M02",
+          "title": "Module 2: Demand Forecasting & Inventory Optimization (EOQ, SS, ROP)",
+          "topics": [
+            {
+              "id": "L02-M02-T01",
+              "title": "Forecast Accuracy (MAPE, TS) & Inventory Control",
+              "lessons": [
+                {
+                  "id": "L02-M02-T01-L01",
+                  "title": "EOQ, Safety Stock, Reorder Point (ROP) & Bullwhip Mitigation",
+                  "study_time": "35 mins",
+                  "provenance": "REFERENCE STUDY MATERIAL",
+                  "review_status": "Editorial QA",
+                  "objectives": [
+                    "Calculate Economic Order Quantity (EOQ), Safety Stock (SS), and Reorder Point (ROP).",
+                    "Diagnose forecast bias using Tracking Signal and prevent upstream Bullwhip amplification."
+                  ],
+                  "theory": [
+                    "EOQ balances annual ordering cost against annual holding cost. Safety stock protects service levels against demand variability and supplier lead-time variability.",
+                    "Sharing live POS demand data and avoiding batch promotion spikes prevents small retail fluctuations from amplifying upstream (Bullwhip Effect)."
+                  ],
+                  "diagram_svg": "<svg viewBox='0 0 600 195' width='100%' xmlns='http://www.w3.org/2000/svg' style='background:#0b132b;border-radius:10px;border:1px solid #2b3a67'><text x='20' y='26' fill='#f4c95d' font-size='14' font-weight='bold'>Sawtooth Inventory Cycle, ROP & Safety Stock</text><line x1='50' y1='165' x2='560' y2='165' stroke='#94a3b8' stroke-width='2'/><rect x='50' y='132' width='510' height='33' fill='rgba(16,185,129,0.16)'/><text x='415' y='153' fill='#6ee7b7' font-size='11'>Safety Stock (SS)</text><line x1='50' y1='100' x2='560' y2='100' stroke='#f4c95d' stroke-dasharray='4,4'/><text x='415' y='93' fill='#f4c95d' font-size='11'>Reorder Point (ROP)</text><polyline points='50,50 210,132 210,50 370,132 370,50 530,132' fill='none' stroke='#38bdf8' stroke-width='3'/></svg>",
+                  "formulas": [
+                    {
+                      "name": "Economic Order Quantity (EOQ)",
+                      "expression": "EOQ = sqrt( (2 * D * S) / H )",
+                      "variables": "D = Annual demand (units); S = Order cost ($/order); H = Annual holding cost ($/unit/yr).",
+                      "assumptions": "Constant demand rate and fixed lead time."
+                    },
+                    {
+                      "name": "Safety Stock & Reorder Point",
+                      "expression": "SS = Z * sqrt( L * sigma_d^2 + d_avg^2 * sigma_L^2 ) ; ROP = (d_avg * L) + SS",
+                      "variables": "Z = Service z-score; L = Lead time (days); sigma_d = Daily demand std dev; d_avg = Avg daily demand; sigma_L = Lead time std dev.",
+                      "assumptions": "Normally distributed independent demand and lead time."
+                    }
+                  ],
+                  "worked_example": {
+                    "scenario": "D = 12,000 units/yr (d_avg = 40/day), S = $50, H = $3/unit/yr, L = 5 days, sigma_d = 8, sigma_L = 1, Z = 1.65 (95% CSL).",
+                    "steps": [
+                      "EOQ = sqrt((2 * 12,000 * 50) / 3) = 633 units.",
+                      "SS = 1.65 * sqrt(5*64 + 1600*1) = 1.65 * 43.82 = 73 units.",
+                      "ROP = (40 * 5) + 73 = 273 units."
+                    ]
+                  },
+                  "decision_rules": [
+                    "Cutting supplier lead-time variance (sigma_L) reduces safety stock faster than demand smoothing alone."
+                  ],
+                  "common_mistakes": [
+                    "Forgetting open purchase orders on order when comparing inventory position to ROP."
+                  ],
+                  "key_terms": [
+                    "EOQ",
+                    "Safety Stock",
+                    "Reorder Point",
+                    "Bullwhip Effect"
+                  ],
+                  "recap": "EOQ sets optimal replenishment batch size while Safety Stock and ROP safeguard customer service levels.",
+                  "references": [
+                    "Silver, Pyke & Thomas — Inventory and Production Management"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "code": "Academy 03",
+      "title": "Procurement and Strategic Sourcing",
+      "provenance": "REFERENCE STUDY MATERIAL",
+      "review_status": "Editorial QA",
+      "overview": "Category management, Kraljic portfolio matrix, Total Cost of Ownership (TCO), supplier evaluation scorecards, RFx tendering, and contract risk governance.",
+      "modules": [
+        {
+          "id": "L03-M01",
+          "title": "Module 1: Kraljic Portfolio Matrix & Total Cost of Ownership (TCO)",
+          "topics": [
+            {
+              "id": "L03-M01-T01",
+              "title": "Category Segmentation & TCO Modeling",
+              "lessons": [
+                {
+                  "id": "L03-M01-T01-L01",
+                  "title": "Kraljic Matrix Segmentation & Total Cost of Ownership (TCO)",
+                  "study_time": "30 mins",
+                  "provenance": "REFERENCE STUDY MATERIAL",
+                  "review_status": "Editorial QA",
+                  "objectives": [
+                    "Classify spend categories into Non-Critical, Leverage, Bottleneck, and Strategic quadrants.",
+                    "Calculate Total Cost of Ownership (TCO) beyond unit purchase price."
+                  ],
+                  "theory": [
+                    "The Kraljic Matrix maps categories by Profit Impact (spend & value add) vs. Supply Risk (supplier scarcity, switching cost, specification complexity).",
+                    "Leverage items (high spend, low risk) call for competitive bidding and volume consolidation; Bottleneck items (low spend, high risk) require dual-sourcing, safety buffers, and spec standardization; Strategic items require long-term joint partnerships."
+                  ],
+                  "diagram_svg": "<svg viewBox='0 0 600 210' width='100%' xmlns='http://www.w3.org/2000/svg' style='background:#0b132b;border-radius:10px;border:1px solid #2b3a67'><text x='20' y='24' fill='#f4c95d' font-size='14' font-weight='bold'>Kraljic Strategic Sourcing Matrix</text><rect x='70' y='40' width='230' height='70' fill='#162347' stroke='#38bdf8'/><text x='90' y='72' fill='#7dd3fc' font-size='12' font-weight='bold'>LEVERAGE (High Profit, Low Risk)</text><text x='90' y='92' fill='#cbd5e1' font-size='11'>Competitive Tenders &amp; Volume Pooling</text><rect x='300' y='40' width='250' height='70' fill='#1e293b' stroke='#f4c95d'/><text x='315' y='72' fill='#f4c95d' font-size='12' font-weight='bold'>STRATEGIC (High Profit, High Risk)</text><text x='315' y='92' fill='#cbd5e1' font-size='11'>Long-Term Alliances &amp; Co-Innovation</text><rect x='70' y='110' width='230' height='70' fill='#0f172a' stroke='#94a3b8'/><text x='90' y='142' fill='#cbd5e1' font-size='12' font-weight='bold'>NON-CRITICAL (Low Profit, Low Risk)</text><text x='90' y='162' fill='#94a3b8' font-size='11'>Catalog Automation &amp; P-Cards</text><rect x='300' y='110' width='250' height='70' fill='#1e1b2e' stroke='#f43f5e'/><text x='315' y='142' fill='#fda4af' font-size='12' font-weight='bold'>BOTTLENECK (Low Profit, High Risk)</text><text x='315' y='162' fill='#cbd5e1' font-size='11'>Dual Sourcing, Buffers &amp; Spec Redesign</text></svg>",
+                  "formulas": [
+                    {
+                      "name": "Total Cost of Ownership (TCO) per Unit",
+                      "expression": "TCO = P + Freight + Duty + (Defect_Rate * Rework_Cost) + Holding_Cost - Salvage",
+                      "variables": "P = Unit quoted price ($); Freight & Duty = Landed logistics/customs ($/unit); Defect_Rate = % non-conforming; Rework_Cost = Cost per defect ($).",
+                      "assumptions": "All lifecycle costs normalized to per-unit usable output."
+                    }
+                  ],
+                  "worked_example": {
+                    "scenario": "Supplier A quotes $10.00/unit with $1.20 freight and 4% defect rate ($15 rework/defect). Supplier B quotes $10.80/unit with $0.50 freight and 0.5% defect rate.",
+                    "steps": [
+                      "Supplier A TCO = 10.00 + 1.20 + (0.04 * 15) = 11.20 + 0.60 = $11.80/unit.",
+                      "Supplier B TCO = 10.80 + 0.50 + (0.005 * 15) = 11.30 + 0.075 = $11.38/unit.",
+                      "Decision: Supplier B saves $0.42/unit despite an $0.80 higher unit quote."
+                    ]
+                  },
+                  "decision_rules": [
+                    "Never award Strategic or Bottleneck contracts on unit price alone without quality and lead-time TCO adjustment."
+                  ],
+                  "common_mistakes": [
+                    "Treating Bottleneck single-source parts like Leverage commodities during negotiation."
+                  ],
+                  "key_terms": [
+                    "Kraljic Matrix",
+                    "Total Cost of Ownership (TCO)",
+                    "Category Strategy",
+                    "Should-Cost Model"
+                  ],
+                  "recap": "Kraljic segmentation matches sourcing tactics to risk/spend, while TCO prevents hidden quality and logistics cost traps.",
+                  "references": [
+                    "Kraljic, P. — Purchasing Must Become Supply Management (HBR)",
+                    "CIPS Procurement & Supply"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "code": "Academy 04",
+      "title": "Operations Management",
+      "provenance": "REFERENCE STUDY MATERIAL",
+      "review_status": "Editorial QA",
+      "overview": "Process flow analysis, Little's Law, bottleneck capacity, line balancing, Overall Equipment Effectiveness (OEE), and quality/service operations.",
+      "modules": [
+        {
+          "id": "L04-M01",
+          "title": "Module 1: Process Flow Analysis, Little's Law & Bottlenecks",
+          "topics": [
+            {
+              "id": "L04-M01-T01",
+              "title": "Throughput, Cycle Time, Little's Law & Bottleneck Identification",
+              "lessons": [
+                {
+                  "id": "L04-M01-T01-L01",
+                  "title": "Little's Law, Bottleneck Capacity & Line Balancing",
+                  "study_time": "30 mins",
+                  "provenance": "REFERENCE STUDY MATERIAL",
+                  "review_status": "Editorial QA",
+                  "objectives": [
+                    "Apply Little's Law to link Work-in-Process (WIP), Throughput, and Flow Time.",
+                    "Identify the system bottleneck and compute process utilization and Takt time."
+                  ],
+                  "theory": [
+                    "Every multi-step process is constrained by its bottleneck—the resource with the lowest effective capacity (units/hour).",
+                    "Little's Law states that in any stable process, average inventory (WIP) equals average throughput rate multiplied by average flow time."
+                  ],
+                  "diagram_svg": "<svg viewBox='0 0 600 175' width='100%' xmlns='http://www.w3.org/2000/svg' style='background:#0b132b;border-radius:10px;border:1px solid #2b3a67'><text x='20' y='24' fill='#f4c95d' font-size='14' font-weight='bold'>Process Bottleneck &amp; Capacity Constraint</text><rect x='30' y='60' width='140' height='55' rx='8' fill='#1e293b' stroke='#38bdf8'/><text x='45' y='84' fill='#f8fafc' font-size='12'>Step 1: Prep</text><text x='45' y='103' fill='#7dd3fc' font-size='11'>Cap: 60 units/hr</text><line x1='170' y1='87' x2='225' y2='87' stroke='#94a3b8' stroke-width='2'/><rect x='225' y='60' width='155' height='55' rx='8' fill='#2a121d' stroke='#f43f5e' stroke-width='2'/><text x='238' y='84' fill='#fda4af' font-size='12' font-weight='bold'>Step 2: Bottleneck</text><text x='238' y='103' fill='#fda4af' font-size='11'>Cap: 35 units/hr (MAX)</text><line x1='380' y1='87' x2='435' y2='87' stroke='#94a3b8' stroke-width='2'/><rect x='435' y='60' width='135' height='55' rx='8' fill='#1e293b' stroke='#10b981'/><text x='450' y='84' fill='#f8fafc' font-size='12'>Step 3: Pack</text><text x='450' y='103' fill='#6ee7b7' font-size='11'>Cap: 50 units/hr</text><text x='30' y='148' fill='#cbd5e1' font-size='11'>System Throughput = min(60, 35, 50) = 35 units/hr. Improving Step 1 or 3 adds zero output!</text></svg>",
+                  "formulas": [
+                    {
+                      "name": "Little's Law",
+                      "expression": "WIP = Throughput (TH) * Flow_Time (T)",
+                      "variables": "WIP = Average Work-in-Process inventory (units); TH = Average output rate (units/hr); T = Average throughput/flow time (hrs).",
+                      "assumptions": "Stable system where long-run arrival rate equals departure rate."
+                    },
+                    {
+                      "name": "Takt Time",
+                      "expression": "Takt_Time = Net_Available_Operating_Time / Customer_Demand",
+                      "variables": "Net_Available_Operating_Time (sec); Customer_Demand (units in same period).",
+                      "assumptions": "Sets the required pace of production to match customer demand."
+                    }
+                  ],
+                  "worked_example": {
+                    "scenario": "A cafe kitchen processes 40 orders/hour (TH) and holds an average of 6 orders in progress (WIP). Available shift time is 480 minutes for 240 customer orders.",
+                    "steps": [
+                      "Flow Time T = WIP / TH = 6 / 40 = 0.15 hours = 9 minutes average wait/prep time.",
+                      "Takt Time = 480 min / 240 orders = 2.0 minutes (120 seconds) per order."
+                    ]
+                  },
+                  "decision_rules": [
+                    "Elevate bottleneck capacity first (offload non-bottleneck tasks, eliminate downtime) before spending on non-bottleneck steps."
+                  ],
+                  "common_mistakes": [
+                    "Running non-bottleneck stations at 100% utilization, which only piles up excess WIP queue before the bottleneck."
+                  ],
+                  "key_terms": [
+                    "Little's Law",
+                    "Bottleneck",
+                    "Takt Time",
+                    "Cycle Time",
+                    "Utilization"
+                  ],
+                  "recap": "Process output is governed by the bottleneck, and Little's Law links queue size directly to customer wait time.",
+                  "references": [
+                    "Cachon & Terwiesch — Matching Supply with Demand",
+                    "Goldratt — The Goal"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "code": "Academy 05",
+      "title": "Lean Management and Six Sigma",
+      "provenance": "REFERENCE STUDY MATERIAL",
+      "review_status": "Editorial QA",
+      "overview": "Toyota Production System, 8 Wastes (TIMWOODS), Value Stream Mapping (VSM), 5S, Kaizen, DMAIC methodology, OEE, and Statistical Process Control (Cp/Cpk).",
+      "modules": [
+        {
+          "id": "L05-M01",
+          "title": "Module 1: Lean Flow, OEE & Six Sigma DMAIC Capability",
+          "topics": [
+            {
+              "id": "L05-M01-T01",
+              "title": "Overall Equipment Effectiveness (OEE) & Process Capability (Cp, Cpk)",
+              "lessons": [
+                {
+                  "id": "L05-M01-T01-L01",
+                  "title": "Calculating OEE, Eliminating 8 Wastes & Six Sigma Cpk",
+                  "study_time": "35 mins",
+                  "provenance": "REFERENCE STUDY MATERIAL",
+                  "review_status": "Editorial QA",
+                  "objectives": [
+                    "Calculate Overall Equipment Effectiveness (OEE) across Availability, Performance, and Quality.",
+                    "Compute Process Capability Index (Cpk) and interpret process centering."
+                  ],
+                  "theory": [
+                    "Lean focuses on eliminating the 8 Wastes (Transportation, Inventory, Motion, Waiting, Overproduction, Over-processing, Defects, Unused Talent) to maximize value-added flow.",
+                    "Six Sigma reduces process variation using DMAIC (Define, Measure, Analyze, Improve, Control). While Cp measures potential capability assuming a centered process, Cpk accounts for off-center mean shift."
+                  ],
+                  "diagram_svg": "<svg viewBox='0 0 600 185' width='100%' xmlns='http://www.w3.org/2000/svg' style='background:#0b132b;border-radius:10px;border:1px solid #2b3a67'><text x='20' y='24' fill='#f4c95d' font-size='14' font-weight='bold'>Six Sigma DMAIC Closed-Loop Improvement Cycle</text><rect x='25' y='60' width='95' height='55' rx='8' fill='#162347' stroke='#38bdf8'/><text x='46' y='92' fill='#f8fafc' font-size='12' font-weight='bold'>DEFINE</text><rect x='138' y='60' width='95' height='55' rx='8' fill='#162347' stroke='#38bdf8'/><text x='153' y='92' fill='#f8fafc' font-size='12' font-weight='bold'>MEASURE</text><rect x='251' y='60' width='95' height='55' rx='8' fill='#162347' stroke='#f4c95d'/><text x='268' y='92' fill='#f4c95d' font-size='12' font-weight='bold'>ANALYZE</text><rect x='364' y='60' width='95' height='55' rx='8' fill='#162347' stroke='#10b981'/><text x='380' y='92' fill='#6ee7b7' font-size='12' font-weight='bold'>IMPROVE</text><rect x='477' y='60' width='95' height='55' rx='8' fill='#162347' stroke='#10b981'/><text x='493' y='92' fill='#6ee7b7' font-size='12' font-weight='bold'>CONTROL</text><text x='25' y='148' fill='#cbd5e1' font-size='11'>CTQ Problem → Baseline Data → Root Cause (5-Why/Fishbone) → Pilot Fix → SPC Control Plan</text></svg>",
+                  "formulas": [
+                    {
+                      "name": "Overall Equipment Effectiveness (OEE)",
+                      "expression": "OEE = Availability * Performance * Quality",
+                      "variables": "Availability = Run_Time / Planned_Production_Time; Performance = (Ideal_Cycle_Time * Total_Count) / Run_Time; Quality = Good_Count / Total_Count.",
+                      "assumptions": "World-class discrete manufacturing benchmark is ~85% OEE."
+                    },
+                    {
+                      "name": "Process Capability Index (Cpk)",
+                      "expression": "Cpk = min( (USL - mu) / (3 * sigma) , (mu - LSL) / (3 * sigma) )",
+                      "variables": "USL = Upper Spec Limit; LSL = Lower Spec Limit; mu = Process mean; sigma = Process standard deviation.",
+                      "assumptions": "Process is statistically in control and approximately normally distributed. Cpk >= 1.33 is standard industrial target."
+                    }
+                  ],
+                  "worked_example": {
+                    "scenario": "Espresso shot extraction target is 28 ± 4 sec (LSL = 24s, USL = 32s). Measured mean mu = 29.0s, std dev sigma = 1.0s.",
+                    "steps": [
+                      "Upper capability Cpu = (32 - 29.0) / (3 * 1.0) = 3.0 / 3.0 = 1.00.",
+                      "Lower capability Cpl = (29.0 - 24) / (3 * 1.0) = 5.0 / 3.0 = 1.67.",
+                      "Cpk = min(1.00, 1.67) = 1.00 (< 1.33 target; grind calibration needed to recenter mean toward 28.0s)."
+                    ]
+                  },
+                  "decision_rules": [
+                    "Stabilize and standardize the process (5S + SOP) before automating or tightening statistical limits."
+                  ],
+                  "common_mistakes": [
+                    "Reporting Cp without Cpk—hiding severe mean drift toward one specification limit."
+                  ],
+                  "key_terms": [
+                    "DMAIC",
+                    "OEE",
+                    "Cpk",
+                    "Value Stream Mapping",
+                    "8 Wastes (TIMWOODS)"
+                  ],
+                  "recap": "Lean removes non-value-added waste for speed, while Six Sigma centers and narrows variation for consistent quality.",
+                  "references": [
+                    "ASQ — Certified Six Sigma Black Belt Handbook",
+                    "Liker, J. — The Toyota Way"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
