@@ -1,0 +1,167 @@
+[
+  {
+    "id": "L11-M1-L1",
+    "academy": "L11 · AI & Automation",
+    "module": "Module 1 · Workflow Automation Triage, LLM Guardrails & ROI",
+    "title": "RPA vs. LLM Automation Triage, Human-in-the-Loop & Payback ROI",
+    "provenance": "ref",
+    "studyTime": "35 min",
+    "purpose": "Select the right automation architecture for repetitive vs. unstructured workflows and quantify net ROI with strict data-privacy guardrails.",
+    "objectives": [
+      "Separate deterministic RPA/API workflows from probabilistic LLM synthesis tasks.",
+      "Design Human-in-the-Loop (HITL) verification gates for financial and compliance actions.",
+      "Compute annual net savings and payback months for automation pilots."
+    ],
+    "svg": "<svg viewBox='0 0 340 110' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='20' fill='#f4c95d' font-size='11' font-weight='700'>AUTOMATION ARCHITECTURE TRIAGE</text><rect x='14' y='34' width='146' height='34' rx='5' fill='#1e3a8a'/><text x='22' y='55' fill='#fff' font-size='10'>Structured Rules → RPA / API</text><rect x='172' y='34' width='154' height='34' rx='5' fill='#312e81'/><text x='180' y='55' fill='#f4c95d' font-size='10'>Unstructured Text → LLM + HITL</text><text x='14' y='90' fill='#6ee7b7' font-size='10'>Rule: Never pass PII/credentials into unapproved public prompts</text></svg>",
+    "theory": "Deterministic tasks with structured inputs (invoice matching, daily POS-to-ERP reconciliation, stockout alerts) belong in rule-based scripts, SQL pipelines, or RPA—never probabilistic LLMs.\n\nLLMs excel at summarizing audit logs, drafting SOPs, and classifying unstructured customer feedback when paired with grounded reference documents and Human-in-the-Loop sign-off.",
+    "formula": "Annual Net Savings = (Hours Saved/Month × 12 × Loaded Hourly Rate) - Annual Software Cost\nPayback Period (Months) = Implementation Setup Cost / Monthly Gross Labor Savings",
+    "worked": "Automating daily 45-store POS reconciliation saves 45 hrs/month at ₹600/hr = ₹27,000/month (₹3,24,000/yr).\nSetup cost = ₹81,000, Annual license = ₹36,000 -> Payback = 81,000 / 27,000 = 3.0 months; Year-1 Net Gain = ₹3,24,000 - ₹81,000 - ₹36,000 = ₹2,07,000.",
+    "decisionRule": "Require Payback ≤ 6 months and deterministic validation checks (totals, tax rates, schema rules) before deploying any financial workflow automation.",
+    "pitfalls": [
+      "Using an LLM to perform arithmetic reconciliations instead of Python/SQL.",
+      "Uploading confidential vendor pricing, employee PII, or API keys into public consumer AI tools."
+    ],
+    "keyTerms": "RPA, Deterministic vs. Probabilistic, Human-in-the-Loop (HITL), Grounding, Payback Period, PII Hygiene",
+    "exercise": "Score 3 recurring weekly reports by hours spent, error rate, and automation payback months."
+  },
+  {
+    "id": "L12-M1-L1",
+    "academy": "L12 · Leadership & People Management",
+    "module": "Module 1 · Situational Coaching, Feedback & Retention Economics",
+    "title": "Situational Leadership II, SBI Feedback & Store Manager Span Control",
+    "provenance": "ref",
+    "studyTime": "35 min",
+    "purpose": "Adapt leadership style to team member competence/commitment, deliver objective behavioral feedback, and reduce frontline attrition.",
+    "objectives": [
+      "Match Directing, Coaching, Supporting, and Delegating styles to task-specific readiness.",
+      "Deliver clear behavioral feedback using the Situation–Behavior–Impact (SBI) model.",
+      "Quantify annualized attrition rate and replacement cost across retail/operational teams."
+    ],
+    "svg": "<svg viewBox='0 0 340 110' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='20' fill='#f4c95d' font-size='11' font-weight='700'>SBI BEHAVIORAL FEEDBACK LOOP</text><rect x='14' y='34' width='94' height='34' rx='5' fill='#1e3a8a'/><text x='22' y='55' fill='#fff' font-size='10'>1. Situation</text><rect x='118' y='34' width='98' height='34' rx='5' fill='#0f766e'/><text x='126' y='55' fill='#fff' font-size='10'>2. Behavior</text><rect x='226' y='34' width='100' height='34' rx='5' fill='#b45309'/><text x='236' y='55' fill='#fff' font-size='10'>3. Impact</text><text x='14' y='90' fill='#6ee7b7' font-size='10'>Cite specific time/place + observable action + operational effect</text></svg>",
+    "theory": "High-performing area managers do not treat every store manager identically: new managers need high-structure SOP checklists (Directing), while proven managers need autonomous P&L ownership (Delegating).\n\nThe SBI model eliminates defensiveness by anchoring feedback in an exact Situation, an observable Behavior (not personality labels), and its measurable Impact on team or customer outcomes.",
+    "formula": "Annualized Attrition % = (Total Separations in Period / Average Headcount) × (12 / Months) × 100\n90-Day New-Hire Retention % = (New Hires Active at Day 90 / Total New Hires) × 100",
+    "worked": "A cluster of 50 staff experiences 5 separations in a quarter (3 months):\nAnnualized Attrition = (5 / 50) × (12 / 3) × 100 = 10% × 4 = 40% annual turnover.\nAt ₹25,000 hiring/training cost per replacement, 20 annual exits cost ₹5,00,000/yr.",
+    "decisionRule": "Conduct structured 15-minute 1:1 coaching reviews within 48 hours of any KPI breach and track 30/60/90-day onboarding retention separately from tenured attrition.",
+    "pitfalls": [
+      "Micromanaging high-competence managers while leaving newly promoted supervisors without clear checklists.",
+      "Waiting until quarterly appraisals to address recurring behavioral or SOP gaps."
+    ],
+    "keyTerms": "Situational Leadership, SBI Feedback, Span of Control, Psychological Safety, 90-Day Retention, Attrition Cost",
+    "exercise": "Write one SBI coaching script for a supervisor and compute 90-day retention for your last 10 hires."
+  },
+  {
+    "id": "L13-M1-L1",
+    "academy": "L13 · Project & Programme Management",
+    "module": "Module 1 · Critical Path Method (CPM) & Earned Value (EVM)",
+    "title": "Critical Path Scheduling, Float Compression & Earned Value Management",
+    "provenance": "ref",
+    "studyTime": "40 min",
+    "purpose": "Keep multi-site rollouts and fit-out projects on schedule and budget using Critical Path Method (CPM) and Earned Value metrics.",
+    "objectives": [
+      "Calculate Early Start/Finish, Late Start/Finish, Total Float, and the zero-float Critical Path.",
+      "Compute Schedule Performance Index (SPI) and Cost Performance Index (CPI).",
+      "Apply Fast-Tracking vs. Crashing safely when compressing launch timelines."
+    ],
+    "svg": "<svg viewBox='0 0 340 110' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='20' fill='#f4c95d' font-size='11' font-weight='700'>CRITICAL PATH &amp; EARNED VALUE (EVM)</text><rect x='14' y='34' width='90' height='32' rx='5' fill='#991b1b'/><text x='22' y='54' fill='#fff' font-size='10'>Civil (6d) *</text><text x='108' y='54' fill='#f87171' font-size='13'>→</text><rect x='124' y='34' width='92' height='32' rx='5' fill='#991b1b'/><text x='132' y='54' fill='#fff' font-size='10'>MEP/HVAC (5d)*</text><text x='220' y='54' fill='#f87171' font-size='13'>→</text><rect x='236' y='34' width='90' height='32' rx='5' fill='#991b1b'/><text x='244' y='54' fill='#fff' font-size='10'>Equip/Test (4d)*</text><text x='14' y='88' fill='#6ee7b7' font-size='10'>Critical Path = 15d (Float = 0) | SPI = EV/PV | CPI = EV/AC</text></svg>",
+    "theory": "The Critical Path is the longest sequence of dependent activities determining minimum project duration. Tasks on the Critical Path have zero Total Float—any 1-day slip delays store opening by 1 day.\n\nEarned Value Management (EVM) integrates scope, schedule, and cost: values < 1.00 for SPI or CPI immediately warn of schedule slippage or cost overrun before budget exhaustion.",
+    "formula": "Total Float = Late Start (LS) - Early Start (ES)\nSPI = Earned Value (EV) / Planned Value (PV)\nCPI = Earned Value (EV) / Actual Cost (AC)\nEstimate at Completion (EAC) = Total Budget (BAC) / CPI",
+    "worked": "Store Fit-Out Budget (BAC) = ₹25,00,000. At Week 3, Planned Value (PV) = ₹15,00,000, Earned Value (EV) = ₹12,00,000, Actual Cost (AC) = ₹13,50,000:\nSPI = 12L / 15L = 0.80 (running at 80% planned speed).\nCPI = 12L / 13.5L = 0.89 (over-spending by ~12%).\nProjected Final Cost EAC = ₹25,00,000 / 0.89 = ₹28,08,989.",
+    "decisionRule": "Crash (add overtime/resources) only on zero-float Critical Path tasks where marginal crash cost is lower than daily lost store contribution margin.",
+    "pitfalls": [
+      "Spending expedite fees on non-critical tasks that already have positive float.",
+      "Tracking budget spent (AC) without comparing against physical work completed (EV)."
+    ],
+    "keyTerms": "Critical Path, Total Float, Fast-Tracking, Crashing, Planned Value, Earned Value, SPI, CPI, EAC",
+    "exercise": "Map a 10-task store opening schedule, identify the Critical Path, and compute SPI/CPI at midpoint."
+  },
+  {
+    "id": "L14-M1-L1",
+    "academy": "L14 · Business Strategy & Economics",
+    "module": "Module 1 · Competitive Moats, Five Forces & Unit Economics",
+    "title": "Porter's Five Forces, Value Stick & Sustainable Competitive Advantage",
+    "provenance": "ref",
+    "studyTime": "35 min",
+    "purpose": "Analyze industry profit pools and build defensible operational moats through Willingness-to-Pay and Cost leadership.",
+    "objectives": [
+      "Evaluate industry attractiveness across Porter's Five Competitive Forces.",
+      "Apply the Value Stick (WTP – Price – Cost – WTS) to capture wider economic margin.",
+      "Distinguish operational effectiveness (copyable) from strategic positioning (trade-offs)."
+    ],
+    "svg": "<svg viewBox='0 0 340 110' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='20' fill='#f4c95d' font-size='11' font-weight='700'>ECONOMIC VALUE STICK (VALUE CREATION)</text><rect x='14' y='34' width='312' height='26' rx='5' fill='#1e293b'/><rect x='14' y='34' width='95' height='26' rx='5' fill='#059669'/><text x='20' y='51' fill='#fff' font-size='9'>Customer Delight</text><rect x='109' y='34' width='120' height='26' rx='5' fill='#1d4ed8'/><text x='128' y='51' fill='#fff' font-size='10' font-weight='700'>Firm Margin (P - C)</text><rect x='229' y='34' width='97' height='26' rx='5' fill='#b45309'/><text x='236' y='51' fill='#fff' font-size='9'>Supplier Surplus</text><text x='14' y='84' fill='#6ee7b7' font-size='10'>Total Value Created = Willingness-to-Pay (WTP) - Supplier WTS</text></svg>",
+    "theory": "Strategy is choosing what NOT to do so your activity system reinforces a distinct position.\n\nOn the Value Stick, total economic value equals customer Willingness-to-Pay (WTP) minus supplier Willingness-to-Sell (WTS). A firm expands its margin sustainably either by raising WTP (brand, speed, quality consistency) or lowering cost via scale density and process mastery.",
+    "formula": "Total Value Created = WTP - WTS\nCustomer Surplus = WTP - Price | Firm Margin = Price - Cost | Supplier Surplus = Cost - WTS",
+    "worked": "Customer WTP = ₹260, Selling Price = ₹210 -> Customer Surplus = ₹50.\nFirm Unit Cost = ₹85 -> Firm Margin = ₹210 - ₹85 = ₹125.\nImproving prep consistency raises WTP to ₹280, allowing a ₹225 price that boosts both Customer Surplus (₹55) and Firm Margin (₹140).",
+    "decisionRule": "Avoid competing purely on price in low-barrier corridors; build local route/store density and proprietary operational routines that competitors cannot easily replicate.",
+    "pitfalls": [
+      "Straddling between premium service and discount pricing ('stuck in the middle').",
+      "Ignoring substitute formats (ready-to-drink, cloud kitchens, quick-commerce) when defining market share."
+    ],
+    "keyTerms": "Porter's Five Forces, Value Stick, Willingness-to-Pay (WTP), Strategic Trade-offs, Switching Costs, Density Moat",
+    "exercise": "Score Porter's Five Forces (1–5) for your primary market and identify two levers to raise WTP."
+  },
+  {
+    "id": "L15-M1-L1",
+    "academy": "L15 · Sales, Marketing & Commercial Management",
+    "module": "Module 1 · Commercial Funnel, LTV:CAC & Basket Economics",
+    "title": "Store Funnel Math, Customer Lifetime Value (LTV:CAC) & Attach Rate",
+    "provenance": "ref",
+    "studyTime": "35 min",
+    "purpose": "Drive profitable top-line growth by optimizing footfall conversion, Average Order Value (AOV), repeat frequency, and LTV:CAC.",
+    "objectives": [
+      "Decompose daily revenue into Footfall × Conversion % × Average Order Value (AOV).",
+      "Calculate gross-margin-based Customer Lifetime Value (LTV) and LTV:CAC ratio.",
+      "Design margin-accretive combo bundles using item attach rate analysis."
+    ],
+    "svg": "<svg viewBox='0 0 340 110' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='20' fill='#f4c95d' font-size='11' font-weight='700'>RETAIL REVENUE &amp; LTV:CAC ENGINE</text><text x='14' y='44' fill='#38bdf8' font-size='10'>Daily Sales = Corridor Footfall × Conversion % × AOV</text><text x='14' y='66' fill='#6ee7b7' font-size='10'>LTV = (AOV × Gross Margin %) × Orders/Yr × Retention Years</text><text x='14' y='88' fill='#f4c95d' font-size='10' font-weight='700'>Benchmark: Healthy LTV : CAC ≥ 3.0x | CAC Payback ≤ 4 mo</text></svg>",
+    "theory": "Discount-driven traffic often looks exciting on gross sales while eroding net contribution margin.\n\nSustainable commercial growth tracks gross-margin Customer Lifetime Value (LTV) against Customer Acquisition Cost (CAC) and raises AOV via high-margin add-on attachment rather than across-the-board price cuts.",
+    "formula": "Daily Net Sales = Footfall × Conversion Rate × AOV\nLTV (Margin Basis) = AOV × Gross Margin % × Annual Purchase Frequency × Retention Years\nCAC = Total Acquisition Spend / New Acquired Customers",
+    "worked": "AOV = ₹250, Gross Margin = 64% (₹160 contribution/order), Frequency = 10 orders/yr, Retention = 2.0 yrs:\nLTV = ₹160 × 10 × 2.0 = ₹3,200.\nIf loyalty/promo acquisition spend = ₹40,000 for 50 new repeat customers -> CAC = ₹800.\nLTV : CAC = ₹3,200 / ₹800 = 4.0x (healthy, > 3.0x).",
+    "decisionRule": "Calculate LTV strictly on Gross Contribution Margin (never gross revenue) and pause paid acquisition channels where LTV:CAC falls below 2.5x.",
+    "pitfalls": [
+      "Calculating LTV on top-line revenue instead of gross margin, overstating payback by 40–60%.",
+      "Bundling low-margin items that cannibalize full-price single-item purchases."
+    ],
+    "keyTerms": "Conversion Rate, AOV, Attach Rate, Gross-Margin LTV, CAC, Cohort Retention, Cannibalization",
+    "exercise": "Calculate AOV lift and contribution gain from a 25% food-attach rate on core beverage orders."
+  },
+  {
+    "id": "L16-M1-L1",
+    "academy": "L16 · Communication, Negotiation & Executive Presence",
+    "module": "Module 1 · Principled Negotiation (BATNA/ZOPA) & Minto Pyramid",
+    "title": "BATNA, ZOPA, Anchoring & Executive Pyramid Communication",
+    "provenance": "ref",
+    "studyTime": "30 min",
+    "purpose": "Negotiate stronger vendor contracts and commercial leases while communicating executive recommendations with crisp clarity.",
+    "objectives": [
+      "Define BATNA, Reservation Walk-Away Price, and Zone of Possible Agreement (ZOPA).",
+      "Trade multi-issue variables (payment terms, volume rebates, SLA penalties) rather than single-issue price.",
+      "Structure executive memos and briefings using Barbara Minto's Pyramid Principle."
+    ],
+    "svg": "<svg viewBox='0 0 340 110' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='20' fill='#f4c95d' font-size='11' font-weight='700'>ZONE OF POSSIBLE AGREEMENT (ZOPA)</text><line x1='24' y1='52' x2='316' y2='52' stroke='#64748b' stroke-width='3'/><rect x='110' y='40' width='120' height='24' rx='4' fill='#065f46' stroke='#10b981'/><text x='136' y='56' fill='#fff' font-size='10' font-weight='700'>ZOPA Overlap</text><text x='72' y='84' fill='#38bdf8' font-size='10'>Seller Min ₹90k</text><text x='198' y='84' fill='#f4c95d' font-size='10'>Buyer Max ₹1.05L</text></svg>",
+    "theory": "Negotiation power comes from strengthening your BATNA (Best Alternative To a Negotiated Agreement) before sitting at the table.\n\nIn executive communication, Barbara Minto's Pyramid Principle reverses academic storytelling: lead immediately with the governing recommendation/answer, followed by 3 mutually exclusive supporting pillars backed by quantified evidence.",
+    "formula": "ZOPA = [Seller Reservation Price, Buyer Reservation Price] (exists only when Buyer Max ≥ Seller Min)\nPyramid Structure: Governing Conclusion -> 3 MECE Pillars -> Quantified Facts",
+    "worked": "Commercial Lease Negotiation: Landlord minimum acceptable rent = ₹90,000/mo; your maximum viable rent at 13% occupancy ratio = ₹1,05,000/mo -> ZOPA = ₹90,000 to ₹1,05,000/mo.\nBy securing a backup site at ₹94,000/mo (strong BATNA), you anchor at ₹92,000 + 30-day rent-free fit-out window.",
+    "decisionRule": "Never accept a deal worse than your BATNA, and always bundle concessions ('If we commit to a 24-month volume floor, you extend DPO from 30 to 45 days').",
+    "pitfalls": [
+      "Entering a renewal negotiation without a live backup vendor or site option.",
+      "Burying the executive recommendation at the end of a 10-minute chronological update."
+    ],
+    "keyTerms": "BATNA, ZOPA, Reservation Price, Anchoring, MESO (Multiple Equivalent Simultaneous Offers), Minto Pyramid, MECE",
+    "exercise": "Draft a 1-page BATNA/ZOPA sheet for an upcoming vendor renewal and a 4-sentence Pyramid executive summary."
+  },
+  {
+    "id": "L17-M1-L1",
+    "academy": "L17 · Entrepreneurship & Business Building",
+    "module": "Module 1 · Stage-Gate Pilots, Burn Rate & Cash Runway",
+    "title": "Lean Validation, Gross vs. Net Burn Rate, Runway & Scaling Gates",
+    "provenance": "ref",
+    "studyTime": "35 min",
+    "purpose": "Validate new business concepts through capital-light stage gates and manage cash runway with strict discipline.",
+    "objectives": [
+      "Test riskiest demand and unit-margin assumptions before committing heavy capex.",
+      "Calculate Gross Burn, Net Monthly Burn, and Cash Runway in months.",
+      "Enforce objective Go / Pivot / Kill stage-gate thresholds before multi-site rollout."
+    ],
+    "svg": "<svg viewBox='0 0 340 110' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='20' fill='#f4c95d' font-size='11' font-weight='700'>STAGE-GATE SCALING &amp; RUNWAY DISCIPLINE</text><rect x='14' y='34' width='92' height='32' rx='5' fill='#1e3a8a'/><text x='22' y='54' fill='#fff' font-size='10'>1. MVP Pilot</text><rect x='118' y='34' width='102' height='32' rx='5' fill='#0f766e'/><text x='126' y='54' fill='#fff' font-size='10'>2. Unit Profit</text><rect x='232' y='34' width='94' height='32' rx='5' fill='#047857'/><text x='240' y='54' fill='#fff' font-size='10'>3. Scale Rollout</text><text x='14' y='88' fill='#6ee7b7' font-size='10'>Runway = Cash Balance / Net Monthly Burn (Keep ≥ 12–18 mo)</text></svg>",
+    "theory": "Premature scaling is the #1 killer of new ventures: replicating an outlet whose unit contribution margin is negative multiplies cash burn with every opening.\n\nStage-gate discipline requires proving repeatable customer retention and positive unit contribution in Pilot 1 before unlocking expansion capital.",
+    "formula": "Net Monthly Burn = Total Monthly Cash Outflows - Monthly Cash Collections\nCash Runway (Months) = Unrestri
