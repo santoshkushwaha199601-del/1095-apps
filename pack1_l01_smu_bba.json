@@ -1,0 +1,152 @@
+[
+  {
+    "id": "L01-S1-FA",
+    "academy": "L01 · SMU BBA Academic",
+    "module": "Semester 1 · Financial Accounting (52 Units Supplied)",
+    "title": "Double-Entry Accounting, Depreciation & Financial Ratios",
+    "provenance": "official",
+    "studyTime": "40 min",
+    "purpose": "Master double-entry ledger mechanics, asset depreciation methods, and liquidity/profitability ratio diagnostics for SMU BBA Semester 1.",
+    "objectives": [
+      "Balance transactions across Assets, Liabilities, and Equity using debit/credit rules.",
+      "Compute annual depreciation under Straight-Line (SLM) and Written-Down Value (WDV) methods.",
+      "Evaluate site liquidity and profitability using Current Ratio, Quick Ratio, and Net Profit Margin."
+    ],
+    "svg": "<svg viewBox='0 0 340 115' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #10b981;margin:10px 0'><text x='14' y='22' fill='#6ee7b7' font-size='11' font-weight='700'>FUNDAMENTAL ACCOUNTING EQUATION</text><rect x='14' y='36' width='115' height='36' rx='6' fill='#065f46'/><text x='24' y='58' fill='#fff' font-size='11' font-weight='700'>ASSETS (Dr +)</text><text x='138' y='58' fill='#f4c95d' font-size='15' font-weight='700'>=</text><rect x='158' y='36' width='80' height='36' rx='6' fill='#1e3a8a'/><text x='165' y='58' fill='#fff' font-size='10'>LIABILITIES</text><text x='243' y='58' fill='#f4c95d' font-size='14'>+</text><rect x='258' y='36' width='68' height='36' rx='6' fill='#312e81'/><text x='266' y='58' fill='#fff' font-size='10'>EQUITY</text><text x='14' y='96' fill='#94a3b8' font-size='10'>Every journal entry must keep Debits = Credits</text></svg>",
+    "theory": "Double-entry accounting records every financial event in at least two accounts so the Balance Sheet remains balanced at all times.\n\nAsset and Expense accounts increase with a Debit (Dr) and decrease with a Credit (Cr). Liability, Equity, and Revenue accounts increase with a Credit (Cr) and decrease with a Debit (Dr).\n\nCapital expenditures (equipment, fit-out) are capitalized on the Balance Sheet and expensed gradually via depreciation over their useful life rather than expensed all on day one.",
+    "formula": "Assets = Liabilities + Owner's Equity\nSLM Depreciation / yr = (Acquisition Cost - Salvage Value) / Useful Life (Years)\nCurrent Ratio = Current Assets / Current Liabilities\nQuick Ratio = (Current Assets - Inventory) / Current Liabilities",
+    "worked": "1) Equipment Cost = ₹4,50,000, Salvage = ₹50,000, Life = 5 yrs:\nSLM Depreciation = (4,50,000 - 50,000) / 5 = ₹80,000 per year.\n2) Balance Sheet check: Current Assets = ₹6,00,000 (including ₹2,00,000 inventory), Current Liabilities = ₹3,00,000:\nCurrent Ratio = 6,00,000 / 3,00,000 = 2.0x | Quick Ratio = (6,00,000 - 2,00,000) / 3,00,000 = 1.33x.",
+    "decisionRule": "Maintain Current Ratio between 1.5x and 2.5x and Quick Ratio ≥ 1.0x so short-term vendor bills can be paid without forced inventory liquidation.",
+    "pitfalls": [
+      "Confusing cash flow with accounting profit (credit sales raise profit before cash arrives).",
+      "Expensing long-lived kitchen/store equipment immediately instead of capitalizing and depreciating."
+    ],
+    "keyTerms": "Trial Balance, Accrual Principle, Matching Principle, SLM, WDV, Current Ratio, Working Capital",
+    "exercise": "Prepare a 5-line store opening Balance Sheet showing equipment, security deposit, inventory, vendor payables, and owner capital."
+  },
+  {
+    "id": "L01-S1-BE",
+    "academy": "L01 · SMU BBA Academic",
+    "module": "Semester 1 · Business Economics (60 Units Supplied)",
+    "title": "Price Elasticity of Demand, Marginal Cost & Market Structures",
+    "provenance": "official",
+    "studyTime": "35 min",
+    "purpose": "Apply demand elasticity and marginal analysis to pricing, discounting, and competitive positioning.",
+    "objectives": [
+      "Calculate Price Elasticity of Demand (PED) using the midpoint method.",
+      "Apply the MR = MC profit-maximization rule.",
+      "Contrast Perfect Competition, Monopolistic Competition, Oligopoly, and Monopoly."
+    ],
+    "svg": "<svg viewBox='0 0 340 115' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #10b981;margin:10px 0'><text x='14' y='20' fill='#6ee7b7' font-size='11' font-weight='700'>EQUILIBRIUM &amp; ELASTICITY CURVES</text><line x1='30' y1='92' x2='310' y2='92' stroke='#64748b'/><line x1='30' y1='26' x2='30' y2='92' stroke='#64748b'/><line x1='55' y1='32' x2='260' y2='86' stroke='#38bdf8' stroke-width='2.5'/><line x1='55' y1='84' x2='260' y2='32' stroke='#f4c95d' stroke-width='2.5'/><circle cx='157' cy='58' r='4' fill='#10b981'/><text x='170' y='62' fill='#fff' font-size='10'>Equilibrium (P*, Q*)</text></svg>",
+    "theory": "Price Elasticity of Demand (PED) measures how sensitive unit volume is to a percentage change in selling price.\n\nWhen |PED| > 1 (Elastic), lowering price increases total revenue because volume grows faster than price drops. When |PED| < 1 (Inelastic), raising price increases total revenue because customers absorb the hike with minimal volume loss.\n\nProfit is maximized at the output level where Marginal Revenue (MR) equals Marginal Cost (MC).",
+    "formula": "PED = (% Change in Quantity Demanded) / (% Change in Price)\nProfit Maximization Rule: MR = MC\nContribution per Unit = Price (P) - Average Variable Cost (AVC)",
+    "worked": "A beverage price rises from ₹150 to ₹165 (+10%), and daily cups drop from 200 to 190 (-5%):\nPED = -5% / +10% = -0.50 (Inelastic, |PED| < 1).\nRevenue before = 200 × ₹150 = ₹30,000/day.\nRevenue after = 190 × ₹165 = ₹31,350/day (+₹1,350/day gain).",
+    "decisionRule": "Never run flat percentage discounts on inelastic core staples (|PED| < 1); reserve price promotions for elastic traffic-builder bundles (|PED| > 1).",
+    "pitfalls": [
+      "Ignoring competitor reaction in oligopolistic retail corridors.",
+      "Confusing average total cost with marginal cost when pricing incremental volume."
+    ],
+    "keyTerms": "PED, Cross-Price Elasticity, Marginal Revenue, Marginal Cost, Economies of Scale, Price Discrimination",
+    "exercise": "Test a 10% price change scenario on one flagship SKU and compute revenue impact at PED = -0.6 vs -1.5."
+  },
+  {
+    "id": "L01-S2-CMA",
+    "academy": "L01 · SMU BBA Academic",
+    "module": "Semester 2 · Cost Accounting & Business Statistics (60 Units Supplied)",
+    "title": "Cost-Volume-Profit (CVP), Standard Variances & Z-Scores",
+    "provenance": "official",
+    "studyTime": "40 min",
+    "purpose": "Master Cost-Volume-Profit break-even modeling, Material/Labor variance decomposition, and statistical Z-score control.",
+    "objectives": [
+      "Calculate Break-Even Units, Margin of Safety %, and Target Profit Volume.",
+      "Decompose Material Cost Variance into Price Variance and Usage Variance.",
+      "Standardize operational metrics using Normal Z-scores."
+    ],
+    "svg": "<svg viewBox='0 0 340 115' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #10b981;margin:10px 0'><text x='14' y='20' fill='#6ee7b7' font-size='11' font-weight='700'>CVP BREAK-EVEN &amp; MARGIN OF SAFETY</text><line x1='24' y1='88' x2='310' y2='30' stroke='#38bdf8' stroke-width='2'/><line x1='24' y1='64' x2='310' y2='48' stroke='#f87171' stroke-width='2'/><circle cx='167' cy='56' r='4' fill='#f4c95d'/><text x='176' y='60' fill='#f4c95d' font-size='10'>BEP (Profit = 0)</text><text x='14' y='104' fill='#94a3b8' font-size='10'>Margin of Safety = (Actual Sales - BEP Sales) / Actual Sales</text></svg>",
+    "theory": "CVP analysis links fixed costs, variable unit costs, and selling price to determine the exact sales volume needed to cover all costs.\n\nStandard costing compares actual material and labor spend against engineered recipes (BOM standards), separating procurement price variances from store-level wastage/usage variances.",
+    "formula": "BEP (Units) = Fixed Costs / (Selling Price - Variable Cost per Unit)\nMargin of Safety % = ((Actual Sales - BEP Sales) / Actual Sales) × 100\nMaterial Price Variance = (Standard Price - Actual Price) × Actual Qty\nMaterial Usage Variance = (Standard Qty - Actual Qty) × Standard Price",
+    "worked": "Fixed Costs = ₹2,40,000/mo, Price = ₹200, Variable Cost = ₹80 -> Contribution/unit = ₹120.\nBEP = 2,40,000 / 120 = 2,000 units/month (₹4,00,000 revenue).\nIf actual sales = ₹5,00,000 -> Margin of Safety = (5,00,000 - 4,00,000) / 5,00,000 = 20%.",
+    "decisionRule": "Target Margin of Safety ≥ 25% on mature outlets; if Material Usage Variance is adverse while Price Variance is favorable, audit portion control and spoilage immediately.",
+    "pitfalls": [
+      "Mixing semi-variable utilities/overtime into purely fixed costs without splitting.",
+      "Blaming store teams for commodity inflation (Price Variance) instead of yield loss (Usage Variance)."
+    ],
+    "keyTerms": "Contribution Margin, BEP, Margin of Safety, Standard Costing, Price Variance, Usage Variance, Z-Score",
+    "exercise": "Compute BEP units and Margin of Safety % for a site with ₹3,00,000 fixed cost and 65% contribution margin."
+  },
+  {
+    "id": "L01-S3-FM",
+    "academy": "L01 · SMU BBA Academic",
+    "module": "Semester 3 · Financial Management & HRM (60 Units Supplied)",
+    "title": "Time Value of Money, NPV, IRR & Capital Budgeting",
+    "provenance": "official",
+    "studyTime": "40 min",
+    "purpose": "Evaluate new store capex and equipment investments using discounted cash flows (NPV, IRR, and Payback).",
+    "objectives": [
+      "Discount future cash flows using Weighted Average Cost of Capital (WACC).",
+      "Compute Net Present Value (NPV) and Payback Period for a store capex proposal.",
+      "Apply the NPV > 0 investment acceptance rule."
+    ],
+    "svg": "<svg viewBox='0 0 340 110' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #10b981;margin:10px 0'><text x='14' y='22' fill='#6ee7b7' font-size='11' font-weight='700'>CAPEX DISCOUNTED CASH FLOW TIMELINE</text><text x='14' y='48' fill='#fda4af' font-size='10'>Year 0: -Capex (Outflow)</text><text x='14' y='68' fill='#38bdf8' font-size='10'>Years 1–N: Cash Inflows discounted by (1 + r)^t</text><text x='14' y='90' fill='#f4c95d' font-size='10' font-weight='700'>Decision Rule: Accept Project if NPV &gt; 0 &amp; IRR &gt; WACC</text></svg>",
+    "theory": "A rupee received today is worth more than a rupee received in the future because of opportunity cost and inflation.\n\nNet Present Value (NPV) discounts all projected after-tax operating cash inflows back to Year 0 at the firm's hurdle rate (WACC) and subtracts initial capex. Positive NPV measures exact shareholder wealth created.",
+    "formula": "PV = CF_t / (1 + r)^t\nNPV = Sum(CF_t / (1 + r)^t) - Initial_Capex\nPayback Period = Initial_Capex / Annual_Cash_Inflow",
+    "worked": "New Store Capex = ₹20,00,000; Annual Net Cash Inflow = ₹8,00,000 for 4 years; Discount Rate r = 12%:\nPV Factor (4 yrs @ 12%) = 3.0373 -> PV of Inflows = 8,00,000 × 3.0373 = ₹24,29,840.\nNPV = ₹24,29,840 - ₹20,00,000 = +₹4,29,840 (Approve). Simple Payback = 20L / 8L = 2.5 years.",
+    "decisionRule": "When two projects conflict, always choose the higher positive NPV over IRR alone, because IRR can favor smaller projects over larger value creators.",
+    "pitfalls": [
+      "Ignoring initial working-capital inventory investment in Year 0 cash outflows.",
+      "Including sunk historical feasibility costs in incremental project cash flows."
+    ],
+    "keyTerms": "Time Value of Money, WACC, NPV, IRR, Payback Period, Incremental Cash Flow, Sunk Cost",
+    "exercise": "Evaluate a ₹15,00,000 equipment upgrade generating ₹5,50,000/yr for 4 years at a 10% hurdle rate."
+  },
+  {
+    "id": "L01-S4-PENDING",
+    "academy": "L01 · SMU BBA Academic",
+    "module": "Semester 4 · Operations & MIS (51 Supplied / 9 Pending LMS Verification)",
+    "title": "SMU BBA Semester 4 Register & Pending LMS Verification Slots",
+    "provenance": "official",
+    "pending": true,
+    "studyTime": "20 min",
+    "purpose": "Maintain strict audit integrity across Semester 4–6 syllabus records without fabricating unverified SMU course titles or units.",
+    "objectives": [
+      "Track the 351 supplied SMU BBA units across Semesters 1–6.",
+      "Keep the 6 unverified subject slots and 9 unverified unit slots visibly flagged PENDING LMS VERIFICATION.",
+      "Update register entries strictly from official Sikkim Manipal University Lumen LMS documentation."
+    ],
+    "svg": "<svg viewBox='0 0 340 105' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #f43f5e;margin:10px 0'><text x='14' y='24' fill='#fda4af' font-size='11' font-weight='700'>GOVERNANCE RULE: ZERO FABRICATED SYLLABUS DATA</text><text x='14' y='48' fill='#6ee7b7' font-size='10'>Supplied &amp; Mapped: 30 Courses / 351 Units</text><text x='14' y='68' fill='#f4c95d' font-size='10'>Pending LMS Check: 6 Subject Slots / 9 Unit Slots</text><text x='14' y='88' fill='#cbd5e1' font-size='10'>Cross-link reference study packs L02–L18 while awaiting LMS</text></svg>",
+    "theory": "Under Project Handover Rule #2 and CONTENT_COMPLETENESS_REGISTER_v1.md, missing SMU BBA course titles and unallocated units must never be guessed or invented.\n\nWhile awaiting verification on the SMU Lumen LMS portal, learners can study all Operations, Supply Chain, Finance, Analytics, and Management concepts in full depth through Reference Study Academies L02–L18.",
+    "formula": "Supplied Coverage = 351 / 360 Planning Units (97.5% mapped; 2.5% pending LMS verification)",
+    "worked": "Verify Semester 4 Course 5 title and the 9 unallocated units directly inside your SMU Lumen LMS syllabus PDF before marking them confirmed.",
+    "decisionRule": "Never merge unverified guesses into OFFICIAL CURRICULUM records; keep supplementary notes tagged REFERENCE STUDY MATERIAL.",
+    "pitfalls": [
+      "Assuming generic BBA subject titles match SMU Online Batch 7 without checking Lumen LMS."
+    ],
+    "keyTerms": "Provenance Integrity, Supplied Register, Planning Target, Lumen LMS Verification",
+    "exercise": "Log into SMU Lumen LMS and note any newly published Semester 4–6 syllabus units in your personal study notes."
+  },
+  {
+    "id": "L01-S5-S6-OSCM",
+    "academy": "L01 · SMU BBA Academic",
+    "module": "Semesters 5 & 6 · Operations & Supply Chain Specialization (68 Units Supplied)",
+    "title": "Inventory Replenishment (EOQ/ROP) & Total Quality Management (OEE/Cpk)",
+    "provenance": "official",
+    "studyTime": "45 min",
+    "purpose": "Synthesize Semester 5–6 Operations & Supply Chain specialization models for inventory optimization and Six Sigma quality control.",
+    "objectives": [
+      "Calculate Economic Order Quantity (EOQ), Safety Stock, and Reorder Point (ROP).",
+      "Compute Overall Equipment Effectiveness (OEE) and Six Sigma Process Capability (Cpk).",
+      "Connect academic specialization theory directly to multi-site retail/warehouse execution."
+    ],
+    "svg": "<svg viewBox='0 0 340 115' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #10b981;margin:10px 0'><text x='14' y='20' fill='#6ee7b7' font-size='11' font-weight='700'>SEM 5–6 OSCM CAPSTONE SYNTHESIS</text><rect x='14' y='34' width='146' height='36' rx='6' fill='#1e3a8a'/><text x='22' y='56' fill='#fff' font-size='10'>Sem 5: EOQ + Safety Stock</text><rect x='172' y='34' width='154' height='36' rx='6' fill='#047857'/><text x='180' y='56' fill='#fff' font-size='10'>Sem 6: TQM + OEE + Cpk</text><text x='14' y='92' fill='#f4c95d' font-size='10'>Target: 95%+ Fill Rate (Z=1.65) &amp; Cpk ≥ 1.33</text></svg>",
+    "theory": "Semesters 5 and 6 specialize in Operations and Supply Chain Management—combining quantitative inventory replenishment (balancing ordering vs. holding costs and protecting against lead-time demand spikes) with Total Quality Management (eliminating process variation via DMAIC and statistical capability).",
+    "formula": "EOQ = sqrt((2 * D * S) / H)\nROP = (Avg Daily Demand * Lead Time) + Safety Stock\nOEE = Availability * Performance * Quality\nCpk = min((USL - mu)/(3*sigma), (mu - LSL)/(3*sigma))",
+    "worked": "1) D = 18,000/yr, S = ₹400, H = ₹25 -> EOQ = sqrt((2*18000*400)/25) = sqrt(576,000) = 759 units.\n2) Daily demand = 50 units, Lead time = 3 days, Safety Stock = 40 units -> ROP = (50*3) + 40 = 190 units.\n3) OEE: 92% Avail × 90% Perf × 99% Qual = 82.0%.",
+    "decisionRule": "Trigger purchase orders automatically when Inventory Position (On-Hand + On-Order - Reserved) hits ROP, and audit any process with Cpk < 1.33.",
+    "pitfalls": [
+      "Triggering reorders on physical shelf stock alone while ignoring open in-transit POs.",
+      "Treating OEE as a pure speed metric while ignoring scrap/remake quality losses."
+    ],
+    "keyTerms": "EOQ, Safety Stock, Reorder Point, Inventory Position, OEE, Cpk, TQM, DMAIC",
+    "exercise": "Build an EOQ + ROP + OEE calculation sheet for your primary operational site."
+  }
+]
