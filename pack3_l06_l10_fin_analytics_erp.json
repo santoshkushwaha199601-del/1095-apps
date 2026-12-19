@@ -1,0 +1,152 @@
+[
+  {
+    "id": "L06-M1-L1",
+    "academy": "L06 · Finance, Accounting & P&L",
+    "module": "Module 1 · Unit Economics, P&L Waterfall & Operating Leverage",
+    "title": "Store P&L Waterfall, Contribution Margin & Operating Leverage",
+    "provenance": "ref",
+    "studyTime": "40 min",
+    "purpose": "Deconstruct site-level P&L statements, model contribution margin waterfalls, and manage fixed-cost operating leverage.",
+    "objectives": [
+      "Separate COGS, variable channel/payment fees, fixed site overheads, and Store EBITDA.",
+      "Compute Contribution Margin Ratio, Break-Even Sales, and Degree of Operating Leverage (DOL).",
+      "Diagnose whether margin compression stems from food/material cost variance, discounting, or sub-scale fixed rent."
+    ],
+    "svg": "<svg viewBox='0 0 340 120' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='20' fill='#f4c95d' font-size='11' font-weight='700'>OUTLET P&amp;L CONTRIBUTION WATERFALL</text><rect x='14' y='32' width='68' height='68' rx='4' fill='#2563eb'/><text x='20' y='70' fill='#fff' font-size='10'>Net Sales</text><rect x='92' y='52' width='68' height='48' rx='4' fill='#dc2626'/><text x='98' y='80' fill='#fff' font-size='10'>- Var Cost</text><rect x='170' y='44' width='68' height='56' rx='4' fill='#0d9488'/><text x='176' y='76' fill='#fff' font-size='10'>Contrib.</text><rect x='248' y='66' width='78' height='34' rx='4' fill='#16a34a'/><text x='256' y='87' fill='#fff' font-size='10'>Site EBITDA</text></svg>",
+    "theory": "A healthy site P&L distinguishes controllable store-level contribution from corporate overhead allocations.\n\nVariable costs (raw ingredients/merchandise COGS, packaging, aggregator commissions, payment gateway fees) scale directly with every order. Fixed costs (base rent, minimum statutory payroll, fixed utilities) remain constant inside a relevant capacity range.\n\nHigh Degree of Operating Leverage (DOL) amplifies EBITDA rapidly once sales pass break-even—but magnifies losses if volume dips below break-even.",
+    "formula": "Contribution Margin (CM) = Net Sales - Variable Costs\nCM Ratio = CM / Net Sales\nBreak-Even Sales = Fixed Costs / CM Ratio\nDOL = Total Contribution Margin / Operating Income (EBITDA)",
+    "worked": "Monthly Net Sales = ₹12,00,000; COGS + Packaging + Fees = ₹4,80,000 (40%) -> CM = ₹7,20,000 (60% CM Ratio).\nFixed Site Costs (Rent + Payroll + Utilities) = ₹4,80,000 -> Site EBITDA = ₹7,20,000 - ₹4,80,000 = ₹2,40,000 (20% margin).\nBreak-Even Sales = ₹4,80,000 / 0.60 = ₹8,00,000/mo.\nDOL = ₹7,20,000 / ₹2,40,000 = 3.0x (a 10% sales rise boosts Site EBITDA by 30%).",
+    "decisionRule": "Require ≥ 58% post-commission Contribution Margin on core categories and cap base occupancy (rent + CAM) below 12–15% of projected mature net sales.",
+    "pitfalls": [
+      "Treating 22–28% delivery aggregator commissions as fixed overhead instead of variable channel deductions.",
+      "Evaluating mature and newly launched (< 6 months) outlets against identical EBITDA targets."
+    ],
+    "keyTerms": "COGS, Contribution Margin, Break-Even Point, Operating Leverage, Site EBITDA, Occupancy Ratio",
+    "exercise": "Build a monthly P&L waterfall for one site showing Net Sales, COGS %, Channel Fees %, Contribution Margin, Fixed Costs, and Site EBITDA."
+  },
+  {
+    "id": "L06-M2-L1",
+    "academy": "L06 · Finance, Accounting & P&L",
+    "module": "Module 2 · Working Capital, Free Cash Flow & ROCE",
+    "title": "Operating Cash Flow, Free Cash Flow (FCF) & Return on Capital (ROCE)",
+    "provenance": "ref",
+    "studyTime": "35 min",
+    "purpose": "Translate accounting EBITDA into actual cash generation and measure capital efficiency across expansion projects.",
+    "objectives": [
+      "Reconcile EBITDA to Operating Cash Flow via changes in Net Working Capital (NWC).",
+      "Compute Free Cash Flow (FCF) after maintenance and expansion capex.",
+      "Evaluate unit capital efficiency using Return on Capital Employed (ROCE)."
+    ],
+    "svg": "<svg viewBox='0 0 340 110' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='22' fill='#f4c95d' font-size='11' font-weight='700'>EBITDA TO FREE CASH FLOW BRIDGE</text><text x='14' y='46' fill='#38bdf8' font-size='10'>EBITDA - Cash Taxes - Δ Working Capital = Operating Cash Flow</text><text x='14' y='68' fill='#6ee7b7' font-size='10'>Operating Cash Flow - Capex = Free Cash Flow (FCF)</text><text x='14' y='90' fill='#f4c95d' font-size='10' font-weight='700'>ROCE = EBIT / (Total Assets - Current Liabilities)</text></svg>",
+    "theory": "Fast-growing multi-site businesses can show rising EBITDA while running out of cash if inventory, security deposits, and capex consume cash faster than operations generate it.\n\nFree Cash Flow (FCF) measures true surplus cash available after funding working capital growth and capital expenditures.",
+    "formula": "NWC = (Inventory + Receivables) - Payables\nFCF = EBIT*(1 - Tax Rate) + Depreciation - Capex - Change_in_NWC\nROCE = EBIT / Capital Employed",
+    "worked": "Store Capex + Deposit (Capital Employed) = ₹30,00,000; Annual Store EBIT = ₹9,00,000:\nROCE = ₹9,00,000 / ₹30,00,000 = 30.0% (payback ~3.3 years before tax).\nIf inventory rises by ₹1,50,000 while payables rise by ₹50,000 -> ΔNWC = +₹1,00,000 cash outflow.",
+    "decisionRule": "Approve new unit rollouts only when projected store-level ROCE exceeds 25% (at least 2x corporate WACC) within 12–18 months of opening.",
+    "pitfalls": [
+      "Ignoring refundable landlord security deposits when calculating true store Capital Employed.",
+      "Confusing EBITDA with Free Cash Flow in capital-intensive fit-out businesses."
+    ],
+    "keyTerms": "Net Working Capital, Free Cash Flow, ROCE, EBIT, Capital Employed, Cash Conversion",
+    "exercise": "Calculate Capital Employed and ROCE for a new outlet including fit-out, kitchen equipment, deposit, and initial stock."
+  },
+  {
+    "id": "L07-M1-L1",
+    "academy": "L07 · Business & General Management",
+    "module": "Module 1 · Strategic Alignment, OKRs & Governance",
+    "title": "Cascading OKRs, RACI Accountability & Weekly Operating Cadence",
+    "provenance": "ref",
+    "studyTime": "30 min",
+    "purpose": "Convert annual company priorities into measurable quarterly Key Results, unambiguous RACI ownership, and disciplined weekly reviews.",
+    "objectives": [
+      "Write outcome-based Objectives and quantified Key Results (avoiding activity checklists).",
+      "Enforce the single-Accountable-owner RACI rule across cross-functional initiatives.",
+      "Run a 45-minute Weekly Business Review (WBR) focused on root-cause variance."
+    ],
+    "svg": "<svg viewBox='0 0 340 110' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='22' fill='#f4c95d' font-size='11' font-weight='700'>RACI &amp; WBR EXECUTION CADENCE</text><text x='14' y='44' fill='#6ee7b7' font-size='10'>R = Responsible (Does work) | A = Accountable (1 Owner)</text><text x='14' y='64' fill='#cbd5e1' font-size='10'>C = Consulted (Input) | I = Informed (Visibility)</text><text x='14' y='88' fill='#38bdf8' font-size='10'>WBR Rule: Input Metrics Drive Output P&amp;L Metrics</text></svg>",
+    "theory": "Organizations drift when teams track lagging financial outcomes without controlling leading operational input metrics (stock availability, speed of service, audit compliance).\n\nUnder RACI governance, every row must have exactly one 'A' (Accountable owner with final decision authority) and at least one 'R' (Responsible executor).",
+    "formula": "OKR Attainment = Mean(KR_1, KR_2, ..., KR_n) on 0.0 to 1.0 scale\nLeading Input KPIs -> Lagging Output Financial KPIs",
+    "worked": "Objective: Achieve flawless monsoon supply continuity.\nKR1: Increase core SKU warehouse fill rate from 91% to 98% (Actual 97% -> 0.86).\nKR2: Cut cold-chain transit excursions from 4% to 0.5% (Actual 0.5% -> 1.00).\nQuarter OKR Score = (0.86 + 1.00) / 2 = 0.93.",
+    "decisionRule": "Limit each leader to 3 quarterly Objectives and 3–4 quantified Key Results; never assign two 'A' owners to the same deliverable.",
+    "pitfalls": [
+      "Writing tasks ('Launch new SOP') instead of measurable outcomes ('Reduce order prep time from 4.5 to 3.0 min').",
+      "Allowing Weekly Business Reviews to become status storytelling rather than variance root-cause problem solving."
+    ],
+    "keyTerms": "OKRs, Leading vs. Lagging KPIs, RACI Matrix, WBR, Single-Threaded Ownership",
+    "exercise": "Draft 1 quarterly Objective with 3 quantified Key Results and a 5-row RACI table for your current role."
+  },
+  {
+    "id": "L08-M1-L1",
+    "academy": "L08 · Excel, Statistics & Business Analytics",
+    "module": "Module 1 · Statistical Process Control & Dynamic Modeling",
+    "title": "Normal Distribution, Z-Scores, Regression & Dynamic Lookups",
+    "provenance": "ref",
+    "studyTime": "40 min",
+    "purpose": "Separate statistically significant anomalies from normal daily variation and build audit-proof Excel models.",
+    "objectives": [
+      "Apply the Empirical Rule (68–95–99.7%) and compute Z-scores across multi-site metrics.",
+      "Interpret linear regression slope, R-squared, and p-value for demand drivers.",
+      "Replace brittle VLOOKUP formulas with XLOOKUP, SUMIFS, and structured Excel Tables."
+    ],
+    "svg": "<svg viewBox='0 0 340 115' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='20' fill='#f4c95d' font-size='11' font-weight='700'>NORMAL DISTRIBUTION &amp; OUTLIER Z-SCORES</text><path d='M 24 85 Q 100 82 135 42 Q 160 14 185 42 Q 220 82 296 85' fill='none' stroke='#38bdf8' stroke-width='2.5'/><line x1='160' y1='20' x2='160' y2='86' stroke='#f4c95d' stroke-dasharray='3,3'/><text x='64' y='102' fill='#6ee7b7' font-size='10'>±1σ: 68.3% | ±2σ: 95.4% | ±3σ: 99.7%</text></svg>",
+    "theory": "Managers often overreact to normal random noise (common-cause variation) while missing systemic process shifts (special-cause variation).\n\nStandardizing observations into Z-scores lets you compare stores of vastly different revenue sizes on a single statistical scale: |Z| > 2 warrants review; |Z| > 3 signals an acute anomaly.",
+    "formula": "Z = (X - mu) / sigma\nLinear Regression: Y = a + b*X (R² = % of variance in Y explained by X)\nExcel: =XLOOKUP(sku, tblSKU[Code], tblSKU[Cost], \"Missing\") | =SUMIFS(tblSales[Net], tblSales[Store], A2)",
+    "worked": "Chain-wide average daily cash variance mu = -₹120, std dev sigma = ₹80.\nStore 14 reports -₹400 variance -> Z = (-400 - (-120)) / 80 = -280 / 80 = -3.50σ.\nProbability of occurring by random chance is < 0.05% -> Immediate cash-audit escalation.",
+    "decisionRule": "Flag any store metric with |Z| ≥ 2.5 for root-cause audit, and require R² ≥ 0.65 before using a single-variable regression for inventory forecasting.",
+    "pitfalls": [
+      "Hardcoding constants inside Excel cells instead of isolating assumptions in a dedicated blue-font Inputs block.",
+      "Assuming correlation in historical sales proves causation without testing holdout periods."
+    ],
+    "keyTerms": "Normal Distribution, Z-Score, Standard Deviation, R-Squared, XLOOKUP, SUMIFS, Common vs. Special Cause",
+    "exercise": "Compute mean, STDEV.S, and Z-score for daily shrinkage or wastage across your outlets."
+  },
+  {
+    "id": "L09-M1-L1",
+    "academy": "L09 · SQL, Power BI & Python",
+    "module": "Module 1 · Relational Queries, Star Schema & Python Pandas",
+    "title": "SQL Aggregations/Window Functions, Power BI Star Schema & Pandas",
+    "provenance": "ref",
+    "studyTime": "45 min",
+    "purpose": "Query multi-million-row POS/ERP tables cleanly, build fast Power BI Star Schemas, and automate cohort/variance checks in Python.",
+    "objectives": [
+      "Write SQL queries using INNER/LEFT JOIN, GROUP BY, HAVING, CTEs, and RANK() window functions.",
+      "Design a clean Star Schema separating Fact tables from Dimension tables in Power BI.",
+      "Use Python pandas groupby() and merge() to automate daily multi-store reconciliation."
+    ],
+    "svg": "<svg viewBox='0 0 340 115' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><rect x='115' y='36' width='110' height='42' rx='6' fill='#1d4ed8' stroke='#f4c95d'/><text x='128' y='61' fill='#fff' font-size='11' font-weight='700'>FACT_ORDERS</text><rect x='14' y='12' width='84' height='28' rx='5' fill='#1e293b"/><text x='22' y='30' fill='#cbd5e1' font-size='10'>DIM_DATE</text><rect x='242' y='12' width='84' height='28' rx='5' fill='#1e293b"/><text x='250' y='30' fill='#cbd5e1' font-size='10'>DIM_STORE</text><rect x='14' y='74' width='84' height='28' rx='5' fill='#1e293b"/><text x='22' y='92' fill='#cbd5e1' font-size='10'>DIM_ITEM</text><line x1='98' y1='28' x2='115' y2='48' stroke='#94a3b8'/><line x1='242' y1='28' x2='225' y2='48' stroke='#94a3b8'/><line x1='98' y1='86' x2='115' y2='68' stroke='#94a3b8'/></svg>",
+    "theory": "Analytical databases perform fastest when normalized into a Star Schema: a central Fact table storing numeric transactions (sales, units, wastage) linked via 1-to-many single-direction filters to descriptive Dimension tables (Date, Store, Product).\n\nIn SQL, execution order runs FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY, which explains why aggregate filters belong in HAVING rather than WHERE.",
+    "formula": "SQL Window Rank:\nSELECT store_id, SUM(net_sales) AS rev,\n       RANK() OVER (ORDER BY SUM(net_sales) DESC) AS rnk\nFROM fact_orders WHERE order_date >= '2026-01-01'\nGROUP BY store_id HAVING SUM(net_sales) > 100000;",
+    "worked": "Using LEFT JOIN from dim_store to fact_orders ensures zero-sale stores still appear with COALESCE(SUM(net_sales), 0) = 0 instead of vanishing silently as they would under an INNER JOIN.",
+    "decisionRule": "Avoid bi-directional cross-filtering and many-to-many joins in Power BI; always create an explicit DIM_DATE calendar table for time-intelligence DAX measures.",
+    "pitfalls": [
+      "Using INNER JOIN when auditing store compliance, accidentally hiding stores with zero submissions.",
+      "Joining two Fact tables directly together, causing Cartesian row multiplication."
+    ],
+    "keyTerms": "Star Schema, Fact vs. Dimension, CTE, Window Functions, HAVING vs. WHERE, DAX CALCULATE, Pandas",
+    "exercise": "Write a SQL CTE + RANK() query identifying the top 3 highest-wastage SKUs per store."
+  },
+  {
+    "id": "L10-M1-L1",
+    "academy": "L10 · ERP, SAP & Business Technology",
+    "module": "Module 1 · SAP S/4HANA P2P, O2C & MRP Integration",
+    "title": "Procure-to-Pay 3-Way Match, Order-to-Cash & MRP Netting",
+    "provenance": "ref",
+    "studyTime": "35 min",
+    "purpose": "Master end-to-end ERP financial-operational integration across Materials Management (MM), Sales & Distribution (SD), and Financial Accounting (FI).",
+    "objectives": [
+      "Trace automated FI general ledger postings across PR -> PO -> MIGO -> MIRO.",
+      "Enforce 3-way invoice verification tolerances to block over-billing.",
+      "Execute Material Requirements Planning (MRP) gross-to-net explosion."
+    ],
+    "svg": "<svg viewBox='0 0 340 110' width='100%' style='max-width:340px;background:#091124;border-radius:10px;border:1px solid #e0b958;margin:10px 0'><text x='14' y='20' fill='#f4c95d' font-size='11' font-weight='700'>SAP MM 3-WAY MATCH &amp; FI INTEGRATION</text><rect x='14' y='34' width='88' height='34' rx='5' fill='#1e3a8a'/><text x='22' y='55' fill='#fff' font-size='10'>1. PO (ME21N)</text><text x='108' y='55' fill='#f4c95d' font-size='14'>=</text><rect x='124' y='34' width='92' height='34' rx='5' fill='#0f766e'/><text x='132' y='55' fill='#fff' font-size='10'>2. GR (MIGO)</text><text x='222' y='55' fill='#f4c95d' font-size='14'>=</text><rect x='238' y='34' width='88' height='34' rx='5' fill='#047857'/><text x='246' y='55' fill='#fff' font-size='10'>3. Inv (MIRO)</text><text x='14' y='90' fill='#6ee7b7' font-size='10'>GR/IR Clearing Account reconciles receipt vs. vendor bill</text></svg>",
+    "theory": "Modern ERP systems (such as SAP S/4HANA) eliminate manual double-entry by posting real-time Financial Accounting (FI) journal entries automatically whenever goods move in Materials Management (MM).\n\nAt Goods Receipt (MIGO), the system debits Inventory and credits the temporary GR/IR Clearing Account. At Invoice Verification (MIRO), it clears GR/IR against Vendor Accounts Payable—automatically blocking payment if billed price or quantity exceeds PO/GR tolerances.",
+    "formula": "Net Material Requirement = Gross Requirements + Safety Stock - Unrestricted On-Hand - Open Scheduled Receipts\nPlanned Order Qty = Ceiling(Net Requirement / Lot Size) * Lot Size",
+    "worked": "BOM requires 2,400 packaging boxes next week; Safety Stock = 300; Unrestricted On-Hand = 650; Open PO arriving tomorrow = 500:\nNet Requirement = 2,400 + 300 - 650 - 500 = 1,550 boxes.\nIf vendor minimum order lot size = 500 -> MRP generates Planned Order for 2,000 boxes.",
+    "decisionRule": "Lock master data governance (Material Master, Vendor Master, BOM recipes) under central control—garbage BOM yields distort MRP and COGS across every outlet.",
+    "pitfalls": [
+      "Allowing bypass of 3-way match tolerances, creating duplicate or phantom vendor payments.",
+      "Failing to close stale open POs, causing MRP to underestimate true net requirements."
+    ],
+    "keyTerms": "Procure-to-Pay (P2P), Order-to-Cash (O2C), 3-Way Match, GR/IR Clearing, MRP, BOM, Master Data",
+    "exercise": "Audit open POs older than 30 days and calculate net MRP requirements for your top 5 packaging/raw items."
+  }
+]
