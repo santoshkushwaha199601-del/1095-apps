@@ -1,4 +1,5 @@
-name: Build 1095 Wave 5 Final APKs
+
+name: Build 1095 Multi-Pack APKs
 
 on:
   push:
@@ -18,128 +19,140 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Patch Wave 5 Complete Curriculum (L01-L18) & Reader
+      - name: Merge Curriculum Packs & Inject Hierarchical Reader
         run: |
-          cat << 'PYEOF' > wave5.py
-          import sys, json, pathlib
+          cat << 'PYEOF' > merge_packs.py
+          import sys, json, glob, pathlib
 
-          p = pathlib.Path(sys.argv[1])
-          app = sys.argv[2]
-          html = p.read_text(encoding="utf-8")
+          html_path = pathlib.Path(sys.argv[1])
+          app_type = sys.argv[2]
+          html = html_path.read_text(encoding="utf-8")
 
-          lessons = [
-            {"id":"L01","a":"L01 · SMU BBA Academic","m":"6 Semesters · 36 Subjects · 360 Topics","t":"SMU Online BBA Official Register (351 Supplied / 9 Pending)","prov":"official","svg":'<svg viewBox="0 0 320 90" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #10b981;margin:8px 0"><text x="12" y="24" fill="#6ee7b7" font-size="11" font-weight="700">SMU BBA: 30 Verified Subjects / 351 Units</text><rect x="12" y="38" width="240" height="18" rx="4" fill="#059669"/><rect x="256" y="38" width="52" height="18" rx="4" fill="#be123c"/><text x="12" y="74" fill="#fda4af" font-size="10">6 Subjects &amp; 9 Units marked PENDING LMS VERIFICATION</text></svg>',"th":"Preserves all 30 supplied SMU BBA courses across Semesters 1–6 (351 units). Unverified Semester 4–6 titles and 9 units remain explicitly flagged PENDING LMS VERIFICATION without fabrication.","fm":"Completion % = (Completed Units / 351 Supplied Units) * 100","wk":"Completing 180 units = (180 / 351) * 100 = 51.3% of supplied register.","ex":"Verify Semester 4–6 course codes against your official SMU student LMS portal."},
-            {"id":"L02","a":"L02 · Global Supply Chain Management","m":"Network, C2C & Inventory","t":"Cash-to-Cash (C2C), EOQ, Safety Stock & ROP","prov":"ref","svg":'<svg viewBox="0 0 320 95" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><polyline points="16,22 100,68 100,22 185,68 185,22 270,68" fill="none" stroke="#38bdf8" stroke-width="2"/><line x1="12" y1="54" x2="300" y2="54" stroke="#f4c95d" stroke-dasharray="4,3"/><text x="16" y="84" fill="#6ee7b7" font-size="10">ROP Trigger = (Avg Daily Demand × Lead Time) + Safety Stock</text></svg>',"th":"Aligns network responsiveness with cost efficiency and working capital speed while preventing stockouts via statistical buffers.","fm":"C2C = DIO + DSO - DPO | EOQ = sqrt(2*D*S/H) | ROP = (d*L) + Z*sigma*sqrt(L)","wk":"D=12000, S=500, H=30 -> EOQ = sqrt(400000) = 632 units. DIO=42d, DSO=28d, DPO=45d -> C2C = 25 days.","ex":"Compute EOQ, ROP, and C2C days for one active warehouse SKU."},
-            {"id":"L03","a":"L03 · Procurement & Strategic Sourcing","m":"Category Strategy & TCO","t":"Kraljic Matrix & Total Cost of Ownership (TCO)","prov":"ref","svg":'<svg viewBox="0 0 320 90" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><rect x="12" y="12" width="142" height="30" rx="4" fill="#1e293b"/><text x="18" y="31" fill="#fff" font-size="10">Leverage: Bid</text><rect x="164" y="12" width="144" height="30" rx="4" fill="#312e81"/><text x="170" y="31" fill="#f4c95d" font-size="10">Strategic: Partner</text><rect x="12" y="48" width="142" height="30" rx="4" fill="#0f172a"/><text x="18" y="67" fill="#94a3b8" font-size="10">Routine: Automate</text><rect x="164" y="48" width="144" height="30" rx="4" fill="#7c2d12"/><text x="170" y="67" fill="#fed7aa" font-size="10">Bottleneck: Dual-Source</text></svg>',"th":"Segments spend by supply risk vs. profit impact and evaluates vendor bids on total lifecycle cost rather than unit price alone.","fm":"TCO = Purchase Price + Freight/Duty + Maintenance + Defect/Downtime Cost - Salvage","wk":"Vendor A (₹1.00L + ₹35k ops/defect) = ₹1.35L vs Vendor B (₹1.12L + ₹11k) = ₹1.23L -> Vendor B saves ₹12,000.","ex":"Compare two vendor quotes using full 12-month TCO."},
-            {"id":"L04","a":"L04 · Operations Management","m":"Flow & Capacity","t":"Little's Law, Bottleneck Analysis & Takt Time","prov":"ref","svg":'<svg viewBox="0 0 320 85" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><rect x="12" y="20" width="80" height="32" rx="4" fill="#1e3a8a"/><text x="18" y="40" fill="#fff" font-size="10">Prep 40/h</text><rect x="115" y="16" width="90" height="40" rx="4" fill="#991b1b"/><text x="121" y="40" fill="#fff" font-size="10">Bottleneck 25/h</text><rect x="225" y="20" width="80" height="32" rx="4" fill="#1e3a8a"/><text x="232" y="40" fill="#fff" font-size="10">Pack 50/h</text><text x="12" y="74" fill="#6ee7b7" font-size="10">System Max Output = 25/hr (Bottleneck governs flow)</text></svg>',"th":"System throughput is strictly capped by the slowest bottleneck step. Adding speed upstream only creates WIP queues.","fm":"WIP = Throughput (TH) × Flow Time (T) | Takt Time = Net Available Time / Customer Demand","wk":"480 min shift / 240 orders = 2.0 min Takt Time. Any station > 2.0 min/order misses demand.","ex":"Time peak-hour workflow steps to identify the true bottleneck."},
-            {"id":"L05","a":"L05 · Lean Management & Six Sigma","m":"DMAIC, OEE & Cpk","t":"8 Wastes (TIMWOODS), OEE & Process Capability (Cpk)","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="26" fill="#f4c95d" font-size="11" font-weight="700">Define → Measure → Analyze → Improve → Control</text><text x="12" y="54" fill="#6ee7b7" font-size="10">Target: Cpk ≥ 1.33 (4σ) | World-Class OEE ≥ 85%</text></svg>',"th":"Lean removes non-value-adding waste (TIMWOODS); Six Sigma centers process mean and shrinks standard deviation.","fm":"OEE = Availability × Performance × Quality | Cpk = min((USL - mu)/(3*sigma), (mu - LSL)/(3*sigma))","wk":"0.90 × 0.88 × 0.98 = 77.6% OEE. Spec 25–31s (mean 28s, sigma 0.75s) -> Cpk = (31-28)/(2.25) = 1.33.","ex":"Identify top 3 TIMWOODS wastes in a site and propose one Poka-Yoke fix."},
-            {"id":"L06","a":"L06 · Finance, Accounting & P&L","m":"Unit Economics","t":"Site P&L Waterfall, Contribution Margin & Break-Even","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="28" fill="#f4c95d" font-size="11" font-weight="700">Net Sales - Variable Costs = Contribution Margin</text><text x="12" y="56" fill="#6ee7b7" font-size="10">Contribution Margin - Fixed Site Costs = Site EBITDA</text></svg>',"th":"Separating variable costs (COGS, packaging, fees) from fixed costs (rent, base payroll) exposes true site break-even volume.","fm":"CM Ratio = (Sales - Variable Costs) / Sales | Break-Even Sales = Fixed Costs / CM Ratio","wk":"Fixed Costs = ₹3,60,000/mo, CM Ratio = 60% -> Break-Even = ₹3,60,000 / 0.60 = ₹6,00,000/mo (₹20k/day).","ex":"Calculate daily break-even revenue for a retail or cafe outlet."},
-            {"id":"L07","a":"L07 · Business & General Management","m":"Execution Governance","t":"OKRs, RACI Accountability & Decision Cadence","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="26" fill="#f4c95d" font-size="11" font-weight="700">R = Responsible | A = Accountable (Max 1 per row)</text><text x="12" y="54" fill="#cbd5e1" font-size="10">C = Consulted (2-way) | I = Informed (1-way updates)</text></svg>',"th":"Execution fails when accountability is split. Every deliverable needs exactly one Accountable owner and measurable Key Results.","fm":"OKR Score = Mean(KR_1 ... KR_n) on 0.0–1.0 scale (0.7–0.8 = strong stretch target)","wk":"KR1 = 0.90, KR2 = 1.00 -> OKR Score = 0.95.","ex":"Build a 5-task RACI matrix for a cross-functional launch."},
-            {"id":"L08","a":"L08 · Excel, Statistics & Business Analytics","m":"Statistical Control","t":"Normal Distribution, Z-Score & Variance Audits","prov":"ref","svg":'<svg viewBox="0 0 320 85" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><path d="M 24 65 Q 100 62 135 28 Q 160 8 185 28 Q 220 62 296 65" fill="none" stroke="#38bdf8" stroke-width="2"/><text x="72" y="78" fill="#6ee7b7" font-size="10">±1σ: 68% | ±2σ: 95% | ±3σ: 99.7%</text></svg>',"th":"Z-scores standardize variance across stores of different sizes so abnormal outliers separate cleanly from routine daily noise.","fm":"Z = (X - mu) / sigma | Excel: =XLOOKUP(id, A:A, D:D, 0) & =STDEV.S(range)","wk":"Mean wastage = 2.1%, sigma = 0.4%. Store at 3.3% -> Z = (3.3-2.1)/0.4 = +3.0σ (investigate).","ex":"Compute Z-scores for wastage across 10 locations."},
-            {"id":"L09","a":"L09 · SQL, Power BI & Python","m":"Data Modeling & Queries","t":"Star Schema, SQL GROUP BY/HAVING & DAX","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="28" fill="#f4c95d" font-size="11" font-weight="700">DIM_DATE + DIM_STORE + DIM_SKU → FACT_SALES</text><text x="12" y="54" fill="#6ee7b7" font-size="10">WHERE filters rows pre-group | HAVING filters post-group</text></svg>',"th":"Dimensional Star Schemas prevent many-to-many join duplication between transactional fact tables and master dimensions.","fm":"SELECT store_id, SUM(sales) FROM fact_sales GROUP BY store_id HAVING SUM(sales) > 500000;","wk":"Use WHERE for date filters and HAVING for aggregated revenue thresholds.","ex":"Write a SQL query ranking top 5 stores by net margin."},
-            {"id":"L10","a":"L10 · ERP, SAP & Business Technology","m":"SAP MM & MRP","t":"Procure-to-Pay 3-Way Match & MRP Netting","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="28" fill="#f4c95d" font-size="11" font-weight="700">1. Purchase Order = 2. Goods Receipt = 3. Invoice</text><text x="12" y="54" fill="#6ee7b7" font-size="10">SAP MIRO blocks payment if Invoice Qty &gt; GR Qty</text></svg>',"th":"3-way invoice verification matches PO price/qty, MIGO goods receipt, and MIRO vendor invoice before releasing cash.","fm":"Net Req = Gross Req + Safety Stock - On-Hand - Scheduled Receipts","wk":"1000 + 150 - 300 - 200 = 650 units net order required.","ex":"Trace a PR -> PO -> MIGO -> MIRO transaction flow."},
-            {"id":"L11","a":"L11 · AI & Automation","m":"Workflow Automation & ROI","t":"RPA + LLM Automation Triage & Payback ROI","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="28" fill="#f4c95d" font-size="11" font-weight="700">High Volume + Rule-Based → RPA / API Workflow</text><text x="12" y="54" fill="#6ee7b7" font-size="10">Unstructured Text + Human-in-Loop → Guardrailed AI</text></svg>',"th":"Automate high-frequency repetitive reconciliations first while keeping human verification gates on financial and compliance outputs.","fm":"Annual Net Savings = (Hours Saved/yr × Hourly Cost) - Annual Tool Cost | Payback = Setup Cost / Monthly Savings","wk":"40 hrs/mo saved × ₹600/hr = ₹24,000/mo savings. Setup ₹72,000 -> Payback = 3.0 months.","ex":"Score 3 recurring reports for automation ROI and privacy risk."},
-            {"id":"L12","a":"L12 · Leadership & People Management","m":"Coaching & Retention","t":"Situational Leadership, SBI Feedback & Span Control","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="28" fill="#f4c95d" font-size="11" font-weight="700">SBI Model: Situation → Behavior → Impact</text><text x="12" y="54" fill="#6ee7b7" font-size="10">Match coaching style to Competence × Commitment</text></svg>',"th":"Effective leaders adapt direction vs. coaching to task maturity and deliver objective behavioral feedback without personal blame.","fm":"Annualized Turnover % = (Separations / Avg Headcount) × 100","wk":"6 separations / 40 avg staff = 15% annual turnover.","ex":"Draft one SBI coaching script for a store manager."},
-            {"id":"L13","a":"L13 · Project & Programme Management","m":"CPM & Earned Value","t":"Critical Path Method (CPM) & Earned Value (EVM)","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="28" fill="#f4c95d" font-size="11" font-weight="700">Critical Path = Longest Zero-Float Task Chain</text><text x="12" y="54" fill="#6ee7b7" font-size="10">SPI = EV / PV (&lt;1 Behind) | CPI = EV / AC (&lt;1 Over Budget)</text></svg>',"th":"Any delay on a zero-float critical path task delays the entire launch date. EVM tracks schedule and cost efficiency simultaneously.","fm":"Float = LS - ES | SPI = EV / PV | CPI = EV / AC","wk":"PV=₹10L, EV=₹8L, AC=₹9L -> SPI = 0.80 (behind schedule), CPI = 0.89 (over budget).","ex":"Identify the critical path on a 14-day store fit-out schedule."},
-            {"id":"L14","a":"L14 · Business Strategy & Economics","m":"Competitive Advantage","t":"Porter's Five Forces, Elasticity & Unit Moats","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="28" fill="#f4c95d" font-size="11" font-weight="700">Price Elasticity (PED) = % Δ Quantity / % Δ Price</text><text x="12" y="54" fill="#6ee7b7" font-size="10">|PED| &gt; 1 Elastic (Price Sensitive) | |PED| &lt; 1 Inelastic</text></svg>',"th":"Industry profitability depends on rivalry, buyer/supplier power, substitutes, and entry barriers. Price elasticity governs discount vs. margin trade-offs.","fm":"PED = ((Q2 - Q1)/Q1) / ((P2 - P1)/P1)","wk":"Price +10% causes volume -5% -> PED = -0.5 (inelastic; total revenue rises).","ex":"Assess Five Forces and pricing elasticity for your core category."},
-            {"id":"L15","a":"L15 · Sales, Marketing & Commercial","m":"Funnel & Unit Growth","t":"CAC, LTV:CAC Ratio, Conversion & Basket Economics","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="28" fill="#f4c95d" font-size="11" font-weight="700">Healthy Commercial Benchmark: LTV : CAC ≥ 3 : 1</text><text x="12" y="54" fill="#6ee7b7" font-size="10">Revenue = Footfall × Conversion % × Avg Order Value</text></svg>',"th":"Sustainable growth requires Customer Lifetime Value (gross margin basis) to exceed Customer Acquisition Cost by at least 3x.","fm":"LTV = Avg Order Margin × Repeat Orders/yr × Retention Years | CAC = Marketing Spend / New Customers","wk":"Margin ₹150 × 8 orders/yr × 2 yrs = ₹2,400 LTV. CAC ₹600 -> LTV:CAC = 4.0x.","ex":"Calculate LTV:CAC and AOV lift from a bundle promotion."},
-            {"id":"L16","a":"L16 · Communication & Negotiation","m":"BATNA & Executive Presence","t":"Principled Negotiation, BATNA, ZOPA & Pyramid Principle","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="28" fill="#f4c95d" font-size="11" font-weight="700">ZOPA = Overlap Between Buyer Max &amp; Seller Min</text><text x="12" y="54" fill="#6ee7b7" font-size="10">Minto Pyramid: Lead with Answer → Supporting Pillars → Data</text></svg>',"th":"Never enter a vendor or lease negotiation without knowing your BATNA (Best Alternative To a Negotiated Agreement) and walk-away reservation price.","fm":"ZOPA = [Seller Reservation Price, Buyer Reservation Price]","wk":"Seller min ₹85k/mo, Buyer max ₹95k/mo -> ZOPA = ₹85k–₹95k/mo.","ex":"Prepare a 1-page BATNA/ZOPA brief and Minto Pyramid executive summary."},
-            {"id":"L17","a":"L17 · Entrepreneurship & Business Building","m":"Venture Validation","t":"Lean Canvas, Burn Rate, Runway & Stage-Gate Pilots","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="28" fill="#f4c95d" font-size="11" font-weight="700">Runway (Months) = Available Cash / Net Monthly Burn</text><text x="12" y="54" fill="#6ee7b7" font-size="10">Validate Unit Contribution BEFORE Multi-Site Scaling</text></svg>',"th":"Scale only after proving repeatable unit economics in a controlled pilot. Scaling negative unit margins accelerates cash burn.","fm":"Net Burn = Monthly Cash Outflows - Monthly Cash Inflows | Runway = Cash Balance / Net Burn","wk":"Cash ₹24L, Outflow ₹7L/mo, Inflow ₹5L/mo -> Net Burn = ₹2L/mo -> Runway = 12 months.","ex":"Model a 6-month pilot P&L and cash runway for a new concept."},
-            {"id":"L18","a":"L18 · Career Development & Certifications","m":"Portfolio & Credentials","t":"CSCP / PMP / Lean Six Sigma Roadmap & STAR Proof","prov":"ref","svg":'<svg viewBox="0 0 320 80" width="100%" style="max-width:320px;background:#091124;border-radius:8px;border:1px solid #e0b958;margin:8px 0"><text x="12" y="28" fill="#f4c95d" font-size="11" font-weight="700">STAR Impact: Situation → Task → Action → Quantified Result</text><text x="12" y="54" fill="#6ee7b7" font-size="10">Align BBA + Operations Portfolio + ASCM CSCP / PMP / LSS</text></svg>',"th":"Convert daily operational wins into quantified STAR case artifacts backed by recognized supply chain and project credentials.","fm":"Impact Metric = ((Baseline - Improved) / Baseline) × 100","wk":"Cut stockouts from 8.0% to 2.4% = 70% reduction across 12 locations.","ex":"Document 3 quantified STAR case studies in your portfolio."}
-          ]
+          packs = []
+          for f in sorted(glob.glob("**/pack*.json", recursive=True)):
+              try:
+                  data = json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
+                  if isinstance(data, list):
+                      packs.extend(data)
+                  elif isinstance(data, dict) and "lessons" in data:
+                      packs.extend(data["lessons"])
+                  print("Loaded pack:", f)
+              except Exception as e:
+                  print("Skipped pack:", f, e)
 
-          ljson = json.dumps(lessons, ensure_ascii=False)
+          pjson = json.dumps(packs, ensure_ascii=False)
 
           patch = f"""
-          <style id="p1095-w5">
+          <style id="p1095-mp-css">
             :root {{ --rfs: 16px; }}
             header {{ padding-top: max(16px, env(safe-area-inset-top)) !important; }}
             @media (max-width: 768px) {{
               header, nav, [role="tablist"], .tabs, .tab-bar, .sticky {{ position: static !important; top: auto !important; }}
-              header {{ padding-bottom: 12px !important; }}
               button, select, input, textarea {{ min-height: 44px; }}
             }}
-            #w5-box {{ margin:14px auto; padding:16px; border-radius:16px; background:#0c152e; border:1px solid rgba(224,185,88,.4); max-width:920px; }}
-            #w5-q {{ width:100%; padding:11px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.22); background:#070d1d; color:#fff; font-size:15px; box-sizing:border-box; margin:10px 0; }}
-            .w5-card {{ padding:12px 14px; margin-bottom:10px; border-radius:12px; background:#101c3d; border:1px solid rgba(255,255,255,.12); cursor:pointer; }}
-            .w5-tag {{ display:inline-block; padding:2px 8px; border-radius:6px; font-size:10px; font-weight:700; text-transform:uppercase; margin-right:6px; }}
-            .w5-ref {{ background:rgba(224,185,88,.18); color:#f4c95d; border:1px solid rgba(224,185,88,.45); }}
-            .w5-off {{ background:rgba(16,185,129,.18); color:#6ee7b7; border:1px solid rgba(16,185,129,.45); }}
-            #w5-reader {{ position:fixed; inset:0; z-index:10000; background:#070d1d; display:none; flex-direction:column; padding-top:max(12px,env(safe-area-inset-top)); padding-bottom:max(12px,env(safe-area-inset-bottom)); }}
-            #w5-rtop, #w5-rbot {{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 14px; background:#0d1630; border-bottom:1px solid rgba(224,185,88,.3); }}
-            #w5-rbot {{ border-bottom:none; border-top:1px solid rgba(255,255,255,.12); flex-wrap:wrap; }}
-            .w5-btn {{ padding:6px 10px; min-height:38px !important; border-radius:8px; border:1px solid rgba(255,255,255,.2); background:#162347; color:#fff; font-size:13px; font-weight:600; }}
-            .w5-pri {{ flex:1; min-width:130px; padding:10px 12px; border-radius:10px; border:none; background:#e0b958; color:#0b132b; font-weight:700; font-size:13px; }}
-            #w5-rscr {{ flex:1; overflow-y:auto; padding:18px 16px 36px; color:#e2e8f0; font-size:var(--rfs); line-height:1.65; }}
-            .w5-sec {{ margin:12px 0; padding:12px 14px; border-radius:10px; background:#0e1936; border-left:3px solid #e0b958; }}
+            #mp-box {{ margin:14px auto; padding:16px; border-radius:16px; background:#0c152e; border:1px solid rgba(224,185,88,.45); max-width:920px; }}
+            #mp-q {{ width:100%; padding:11px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.22); background:#070d1d; color:#fff; font-size:15px; box-sizing:border-box; margin:10px 0; }}
+            .mp-chips {{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }}
+            .mp-chip {{ padding:6px 10px; min-height:36px !important; border-radius:999px; border:1px solid rgba(255,255,255,.2); background:#132042; color:#e2e8f0; font-size:12px; font-weight:600; }}
+            .mp-chip.act {{ background:#e0b958; color:#0b132b; border-color:#e0b958; }}
+            .mp-card {{ padding:13px 14px; margin-bottom:10px; border-radius:12px; background:#101c3d; border:1px solid rgba(255,255,255,.12); cursor:pointer; }}
+            .mp-tag {{ display:inline-block; padding:2px 8px; border-radius:6px; font-size:10px; font-weight:700; text-transform:uppercase; margin-right:6px; }}
+            .mp-ref {{ background:rgba(224,185,88,.18); color:#f4c95d; border:1px solid rgba(224,185,88,.45); }}
+            .mp-off {{ background:rgba(16,185,129,.18); color:#6ee7b7; border:1px solid rgba(16,185,129,.45); }}
+            .mp-pen {{ background:rgba(244,63,94,.18); color:#fda4af; border:1px solid rgba(244,63,94,.45); }}
+            #mp-rdr {{ position:fixed; inset:0; z-index:10000; background:#070d1d; display:none; flex-direction:column; padding-top:max(12px,env(safe-area-inset-top)); padding-bottom:max(12px,env(safe-area-inset-bottom)); }}
+            #mp-rtop, #mp-rbot {{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 14px; background:#0d1630; border-bottom:1px solid rgba(224,185,88,.3); }}
+            #mp-rbot {{ border-bottom:none; border-top:1px solid rgba(255,255,255,.12); flex-wrap:wrap; }}
+            .mp-btn {{ padding:6px 10px; min-height:38px !important; border-radius:8px; border:1px solid rgba(255,255,255,.2); background:#162347; color:#fff; font-size:13px; font-weight:600; }}
+            .mp-pri {{ flex:1; min-width:130px; padding:10px 12px; border-radius:10px; border:none; background:#e0b958; color:#0b132b; font-weight:700; font-size:13px; }}
+            #mp-rscr {{ flex:1; overflow-y:auto; padding:18px 16px 36px; color:#e2e8f0; font-size:var(--rfs); line-height:1.68; }}
+            .mp-sec {{ margin:12px 0; padding:12px 14px; border-radius:10px; background:#0e1936; border-left:3px solid #e0b958; }}
           </style>
-          <div id="w5-reader" role="dialog" aria-modal="true">
-            <div id="w5-rtop">
-              <button id="w5-close" class="w5-btn" type="button">← Contents</button>
+          <div id="mp-rdr" role="dialog" aria-modal="true">
+            <div id="mp-rtop">
+              <button id="mp-close" class="mp-btn" type="button">← Contents</button>
               <div style="display:flex;gap:6px;">
-                <button id="w5-fd" class="w5-btn" type="button">A-</button>
-                <button id="w5-fi" class="w5-btn" type="button">A+</button>
-                <button id="w5-bm" class="w5-btn" type="button">☆ Save</button>
+                <button id="mp-fd" class="mp-btn" type="button">A-</button>
+                <button id="mp-fi" class="mp-btn" type="button">A+</button>
+                <button id="mp-bm" class="mp-btn" type="button">☆ Save</button>
               </div>
             </div>
-            <div id="w5-rscr">
-              <div id="w5-rc"></div>
-              <div class="w5-sec">
+            <div id="mp-rscr">
+              <div id="mp-rc"></div>
+              <div class="mp-sec">
                 <label style="display:flex;align-items:center;gap:10px;font-weight:600;color:#f4c95d;">
-                  <input id="w5-exc" type="checkbox" style="width:20px;height:20px;min-height:20px;">
+                  <input id="mp-exc" type="checkbox" style="width:20px;height:20px;min-height:20px;">
                   <span>Optional Practice Exercise Completed (Zero Locks)</span>
                 </label>
-                <p id="w5-ext" style="margin:8px 0 0;font-size:14px;color:#cbd5e1;"></p>
+                <p id="mp-ext" style="margin:8px 0 0;font-size:14px;color:#cbd5e1;"></p>
               </div>
-              <div class="w5-sec">
+              <div class="mp-sec">
                 <strong style="color:#f4c95d;font-size:13px;">Personal Study Notes</strong>
-                <textarea id="w5-note" style="width:100%;min-height:80px;margin-top:8px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#070d1d;color:#fff;box-sizing:border-box;" placeholder="Write takeaways or review notes..."></textarea>
+                <textarea id="mp-note" style="width:100%;min-height:80px;margin-top:8px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#070d1d;color:#fff;box-sizing:border-box;" placeholder="Write takeaways, formulas, or review notes..."></textarea>
               </div>
             </div>
-            <div id="w5-rbot">
-              <button id="w5-prev" class="w5-btn" type="button">‹ Prev</button>
-              <button id="w5-next" class="w5-btn" type="button">Next ›</button>
-              <button id="w5-done" class="w5-btn" type="button">✓ Done Reading</button>
-              <button id="w5-rev" class="w5-pri" type="button">Move to Review →</button>
+            <div id="mp-rbot">
+              <button id="mp-prev" class="mp-btn" type="button">‹ Prev</button>
+              <button id="mp-next" class="mp-btn" type="button">Next ›</button>
+              <button id="mp-done" class="mp-btn" type="button">✓ Done Reading</button>
+              <button id="mp-rev" class="mp-pri" type="button">Move to Review →</button>
             </div>
           </div>
-          <script id="p1095-w5-js">
+          <script id="p1095-mp-js">
             if ("caches" in window) caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
             document.addEventListener("DOMContentLoaded", function() {{
-              var APP = "{app}", DATA = {ljson}, KEY = "p1095_w5_" + APP;
+              var APP = "{app_type}", DATA = {pjson}, KEY = "p1095_mp_" + APP;
               var st = {{ read:{{}}, saved:{{}}, ex:{{}}, notes:{{}}, fs:16 }};
               try {{ st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{{}}")); }} catch(e) {{}}
               function sv() {{ try {{ localStorage.setItem(KEY, JSON.stringify(st)); }} catch(e) {{}} }}
               document.documentElement.style.setProperty("--rfs", (st.fs||16)+"px");
               var hdr = document.querySelector("header");
-              if (hdr && APP === "leadership") {{
+              if (hdr && APP === "leadership" && DATA.length > 0) {{
                 var box = document.createElement("section");
-                box.id = "w5-box";
-                box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#f4c95d;font-size:13px;">COMPLETE 18-ACADEMY STUDY EXPLORER (L01–L18 · ZERO LOCKS)</strong><span id="w5-cnt" style="font-size:12px;color:#6ee7b7;font-weight:700;"></span></div>' +
-                  '<input id="w5-q" type="search" placeholder="Search all 18 academies, formulas (EOQ, C2C, OEE, Cpk, TCO, LTV, BATNA)...">' +
-                  '<div id="w5-list"></div>';
+                box.id = "mp-box";
+                box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#f4c95d;font-size:13px;">TEXTBOOK STUDY EXPLORER (ZERO LOCKS)</strong><span id="mp-cnt" style="font-size:12px;color:#6ee7b7;font-weight:700;"></span></div>' +
+                  '<input id="mp-q" type="search" placeholder="Search lessons, formulas, concepts...">' +
+                  '<div id="mp-chips" class="mp-chips"></div>' +
+                  '<div id="mp-list"></div>';
                 hdr.insertAdjacentElement("afterend", box);
-                var qEl = document.getElementById("w5-q"), lEl = document.getElementById("w5-list"), cEl = document.getElementById("w5-cnt");
-                var flt = DATA, cur = 0;
+                var qEl = document.getElementById("mp-q"), lEl = document.getElementById("mp-list"), cEl = document.getElementById("mp-cnt"), chEl = document.getElementById("mp-chips");
+                var actA = "ALL", flt = DATA, cur = 0;
+                function renderChips() {{
+                  var codes = ["ALL"].concat(Array.from(new Set(DATA.map(x => (x.academy||"").split(" ")[0]))));
+                  chEl.innerHTML = codes.map(c => '<button type="button" class="mp-chip '+(actA===c?'act':'')+'" data-c="'+c+'">'+(c==="ALL"?"All ("+DATA.length+")":c)+'</button>').join("");
+                  chEl.querySelectorAll("button").forEach(b => b.onclick = () => {{ actA = b.dataset.c; renderChips(); render(); }});
+                }}
                 function render() {{
                   var q = (qEl.value||"").toLowerCase().trim();
-                  cEl.textContent = DATA.filter(x=>st.read[x.id]).length + " / 18 Read";
-                  flt = DATA.filter(x => !q || (x.a+" "+x.m+" "+x.t+" "+x.fm+" "+x.th).toLowerCase().includes(q));
-                  lEl.innerHTML = flt.map((x,i) => '<div class="w5-card" data-i="'+i+'"><div><span class="w5-tag '+(x.prov==="official"?"w5-off":"w5-ref")+'">'+(x.prov==="official"?"Official Register":"Reference Study")+'</span>'+(st.read[x.id]?'<span class="w5-tag w5-off">✓ Read</span>':'')+'</div><div style="font-size:12px;color:#f4c95d;font-weight:600;">'+x.a+' · '+x.m+'</div><div style="font-size:16px;color:#fff;font-weight:700;margin-top:2px;">'+x.t+'</div></div>').join("");
-                  lEl.querySelectorAll(".w5-card").forEach(c => c.onclick = () => openL(+c.dataset.i));
+                  cEl.textContent = DATA.filter(x=>st.read[x.id]).length + " / " + DATA.length + " Read";
+                  flt = DATA.filter(x => (actA==="ALL" || (x.academy||"").startsWith(actA)) && (!q || JSON.stringify(x).toLowerCase().includes(q)));
+                  lEl.innerHTML = flt.map((x,i) => '<div class="mp-card" data-i="'+i+'"><div>' +
+                    '<span class="mp-tag '+(x.provenance==="official"?"mp-off":"mp-ref")+'">'+(x.provenance==="official"?"Official Register":"Reference Study")+'</span>' +
+                    (x.pending?'<span class="mp-tag mp-pen">Pending LMS</span>':'') +
+                    (st.read[x.id]?'<span class="mp-tag mp-off">✓ Read</span>':'') +
+                    '</div><div style="font-size:12px;color:#f4c95d;font-weight:600;">'+x.academy+' · '+x.module+'</div><div style="font-size:16px;color:#fff;font-weight:700;margin-top:2px;">'+x.title+'</div></div>').join("");
+                  lEl.querySelectorAll(".mp-card").forEach(c => c.onclick = () => openL(+c.dataset.i));
                 }}
-                var rdr = document.getElementById("w5-reader"), rc = document.getElementById("w5-rc"), rscr = document.getElementById("w5-rscr");
-                var exc = document.getElementById("w5-exc"), ext = document.getElementById("w5-ext"), nt = document.getElementById("w5-note"), bm = document.getElementById("w5-bm"), dn = document.getElementById("w5-done");
+                var rdr = document.getElementById("mp-rdr"), rc = document.getElementById("mp-rc"), rscr = document.getElementById("mp-rscr");
+                var exc = document.getElementById("mp-exc"), ext = document.getElementById("mp-ext"), nt = document.getElementById("mp-note"), bm = document.getElementById("mp-bm"), dn = document.getElementById("mp-done");
                 function openL(i) {{
                   if (!flt[i]) return; cur = i; var L = flt[i];
-                  rc.innerHTML = '<div><span class="w5-tag '+(L.prov==="official"?"w5-off":"w5-ref")+'">'+(L.prov==="official"?"Official Curriculum Register":"Reference Study Material")+'</span></div>' +
-                    '<div style="color:#f4c95d;font-size:13px;font-weight:700;margin-top:4px;">'+L.a+' · '+L.m+'</div>' +
-                    '<h2 style="color:#fff;margin:6px 0 12px;font-size:20px;">'+L.t+'</h2>' +
-                    L.svg +
-                    '<h3 style="color:#fff;font-size:15px;margin:12px 0 4px;">Core Theory</h3><p>'+L.th+'</p>' +
-                    '<div class="w5-sec"><strong style="color:#6ee7b7;">Formula &amp; Variables:</strong><br><code>'+L.fm+'</code></div>' +
-                    '<div class="w5-sec"><strong style="color:#38bdf8;">Worked Example:</strong><br>'+L.wk+'</div>';
-                  ext.textContent = L.ex; exc.checked = !!st.ex[L.id]; nt.value = st.notes[L.id]||"";
+                  var objs = (L.objectives||[]).map(o => '<li>'+o+'</li>').join("");
+                  var pits = (L.pitfalls||[]).map(p => '<li>'+p+'</li>').join("");
+                  rc.innerHTML = '<div><span class="mp-tag '+(L.provenance==="official"?"mp-off":"mp-ref")+'">'+(L.provenance==="official"?"Official Curriculum Register":"Reference Study Material")+'</span><span style="font-size:12px;color:#94a3b8;">'+(L.studyTime||"25 min")+'</span></div>' +
+                    '<div style="color:#f4c95d;font-size:13px;font-weight:700;margin-top:4px;">'+L.academy+' · '+L.module+'</div>' +
+                    '<h2 style="color:#fff;margin:6px 0 12px;font-size:20px;">'+L.title+'</h2>' +
+                    (L.purpose?'<div class="mp-sec"><strong style="color:#f4c95d;">Purpose:</strong> '+L.purpose+'</div>':'') +
+                    (objs?'<h3 style="color:#fff;font-size:15px;">Learning Objectives</h3><ul>'+objs+'</ul>':'') +
+                    (L.svg||'') +
+                    '<h3 style="color:#fff;font-size:15px;margin:12px 0 4px;">Detailed Teaching Explanation</h3><p style="white-space:pre-line;">'+L.theory+'</p>' +
+                    (L.formula?'<div class="mp-sec"><strong style="color:#6ee7b7;">Formulas, Variables &amp; Assumptions:</strong><br><code style="white-space:pre-line;">'+L.formula+'</code></div>':'') +
+                    (L.worked?'<div class="mp-sec"><strong style="color:#38bdf8;">Step-by-Step Worked Example:</strong><br><span style="white-space:pre-line;">'+L.worked+'</span></div>':'') +
+                    (L.decisionRule?'<div class="mp-sec"><strong style="color:#f4c95d;">Practical Decision Rule:</strong> '+L.decisionRule+'</div>':'') +
+                    (pits?'<h3 style="color:#fda4af;font-size:15px;">Common Mistakes to Avoid</h3><ul>'+pits+'</ul>':'') +
+                    (L.keyTerms?'<p style="font-size:13px;color:#94a3b8;"><strong>Key Terms:</strong> '+L.keyTerms+'</p>':'');
+                  ext.textContent = L.exercise || "Complete the worked calculation above using your own operational numbers.";
+                  exc.checked = !!st.ex[L.id]; nt.value = st.notes[L.id]||"";
                   bm.textContent = st.saved[L.id] ? "★ Saved" : "☆ Save";
                   dn.textContent = st.read[L.id] ? "✓ Read Recorded" : "✓ Done Reading";
                   rscr.scrollTop = 0; rdr.style.display = "flex"; document.body.style.overflow = "hidden";
@@ -148,21 +161,20 @@ jobs:
                 nt.oninput = () => {{ if(flt[cur]) {{ st.notes[flt[cur].id]=nt.value; sv(); }} }};
                 bm.onclick = () => {{ if(flt[cur]) {{ var id=flt[cur].id; st.saved[id]=!st.saved[id]; bm.textContent=st.saved[id]?"★ Saved":"☆ Save"; sv(); }} }};
                 dn.onclick = () => {{ if(flt[cur]) {{ var id=flt[cur].id; st.read[id]=!st.read[id]; dn.textContent=st.read[id]?"✓ Read Recorded":"✓ Done Reading"; sv(); render(); }} }};
-                document.getElementById("w5-prev").onclick = () => {{ if(cur>0) openL(cur-1); }};
-                document.getElementById("w5-next").onclick = () => {{ if(cur+1<flt.length) openL(cur+1); }};
-                document.getElementById("w5-fd").onclick = () => {{ st.fs=Math.max(13,(st.fs||16)-1); document.documentElement.style.setProperty("--rfs",st.fs+"px"); sv(); }};
-                document.getElementById("w5-fi").onclick = () => {{ st.fs=Math.min(22,(st.fs||16)+1); document.documentElement.style.setProperty("--rfs",st.fs+"px"); sv(); }};
-                document.getElementById("w5-close").onclick = () => {{ rdr.style.display="none"; document.body.style.overflow=""; }};
-                document.getElementById("w5-rev").onclick = () => {{ rdr.style.display="none"; document.body.style.overflow=""; var rv=document.querySelector("textarea:not(#w5-note)"); if(rv) rv.scrollIntoView({{behavior:"smooth",block:"center"}}); }};
-                qEl.oninput = render; render();
+                document.getElementById("mp-prev").onclick = () => {{ if(cur>0) openL(cur-1); }};
+                document.getElementById("mp-next").onclick = () => {{ if(cur+1<flt.length) openL(cur+1); }};
+                document.getElementById("mp-fd").onclick = () => {{ st.fs=Math.max(13,(st.fs||16)-1); document.documentElement.style.setProperty("--rfs",st.fs+"px"); sv(); }};
+                document.getElementById("mp-fi").onclick = () => {{ st.fs=Math.min(22,(st.fs||16)+1); document.documentElement.style.setProperty("--rfs",st.fs+"px"); sv(); }};
+                document.getElementById("mp-close").onclick = () => {{ rdr.style.display="none"; document.body.style.overflow=""; }};
+                document.getElementById("mp-rev").onclick = () => {{ rdr.style.display="none"; document.body.style.overflow=""; var rv=document.querySelector("textarea:not(#mp-note)"); if(rv) rv.scrollIntoView({{behavior:"smooth",block:"center"}}); }};
+                qEl.oninput = render; renderChips(); render();
               }}
             }});
           </script>
           """
-          if "p1095-w5" not in html and "</body>" in html:
+          if "p1095-mp-css" not in html and "</body>" in html:
               html = html.replace("</body>", patch + "\n</body>")
-              p.write_text(html, encoding="utf-8")
-              print("Patched Wave 5:", p)
+              html_path.write_text(html, encoding="utf-8")
           PYEOF
 
       - name: Build App 1 - 1095 Leadership Journey APK
@@ -171,7 +183,7 @@ jobs:
           mkdir -p build_app1/www
           cp -r "$APP_DIR"/* build_app1/www/
           rm -f build_app1/www/capacitor.config.json build_app1/www/README.md build_app1/www/keep.txt
-          python3 wave5.py build_app1/www/index.html leadership
+          python3 merge_packs.py build_app1/www/index.html leadership
           cd build_app1
           npm init -y && npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           printf '{"appId":"com.program1095.leadershipjourney","appName":"1095 — The Leadership Journey","webDir":"www"}\n' > capacitor.config.json
@@ -184,7 +196,7 @@ jobs:
           mkdir -p build_app2/www
           cp -r "$APP_DIR"/* build_app2/www/
           rm -f build_app2/www/capacitor.config.json build_app2/www/README.md build_app2/www/keep.txt
-          python3 wave5.py build_app2/www/index.html human_performance
+          python3 merge_packs.py build_app2/www/index.html human_performance
           cd build_app2
           npm init -y && npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           printf '{"appId":"com.program1095.humanperformance","appName":"1095 — The Human Performance Journey","webDir":"www"}\n' > capacitor.config.json
@@ -194,11 +206,11 @@ jobs:
       - name: Upload Leadership Journey APK
         uses: actions/upload-artifact@v4
         with:
-          name: 1095-Leadership-Journey-Wave5-APK
+          name: 1095-Leadership-Journey-APK
           path: build_app1/android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload Human Performance Journey APK
         uses: actions/upload-artifact@v4
         with:
-          name: 1095-Human-Performance-Wave5-APK
+          name: 1095-Human-Performance-Journey-APK
           path: build_app2/android/app/build/outputs/apk/debug/app-debug.apk
