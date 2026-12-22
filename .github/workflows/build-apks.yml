@@ -1,4 +1,3 @@
-
 name: Build 1095 Multi-Pack APKs
 
 on:
@@ -22,7 +21,7 @@ jobs:
       - name: Merge Curriculum Packs & Inject Hierarchical Reader
         run: |
           cat << 'PYEOF' > merge_packs.py
-          import sys, json, glob, pathlib
+          import sys, json, glob, re, pathlib
 
           html_path = pathlib.Path(sys.argv[1])
           app_type = sys.argv[2]
@@ -30,15 +29,25 @@ jobs:
 
           packs = []
           for f in sorted(glob.glob("**/pack*.json", recursive=True)):
+              raw = pathlib.Path(f).read_text(encoding="utf-8").strip()
+              start = raw.find("[")
+              end = raw.rfind("]")
+              if start != -1 and end != -1:
+                  raw = raw[start:end+1]
+              raw = re.sub(r",\s*([\]}])", r"\1", raw)
               try:
-                  data = json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
+                  data = json.loads(raw)
                   if isinstance(data, list):
                       packs.extend(data)
-                  elif isinstance(data, dict) and "lessons" in data:
-                      packs.extend(data["lessons"])
-                  print("Loaded pack:", f)
+                      print(f"LOADED {f}: {len(data)} chapters")
               except Exception as e:
-                  print("Skipped pack:", f, e)
+                  print(f"ERROR in {f}: {e}")
+                  if app_type == "leadership":
+                      sys.exit(1)
+
+          if app_type == "leadership":
+              print(f"TOTAL LEADERSHIP CHAPTERS LOADED: {len(packs)}")
+              assert len(packs) >= 29, f"Expected 29 chapters, got {len(packs)}"
 
           pjson = json.dumps(packs, ensure_ascii=False)
 
@@ -110,8 +119,8 @@ jobs:
               if (hdr && APP === "leadership" && DATA.length > 0) {{
                 var box = document.createElement("section");
                 box.id = "mp-box";
-                box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#f4c95d;font-size:13px;">TEXTBOOK STUDY EXPLORER (ZERO LOCKS)</strong><span id="mp-cnt" style="font-size:12px;color:#6ee7b7;font-weight:700;"></span></div>' +
-                  '<input id="mp-q" type="search" placeholder="Search lessons, formulas, concepts...">' +
+                box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#f4c95d;font-size:13px;">TEXTBOOK STUDY EXPLORER (18 ACADEMIES · ZERO LOCKS)</strong><span id="mp-cnt" style="font-size:12px;color:#6ee7b7;font-weight:700;"></span></div>' +
+                  '<input id="mp-q" type="search" placeholder="Search all 18 academies, lessons, formulas...">' +
                   '<div id="mp-chips" class="mp-chips"></div>' +
                   '<div id="mp-list"></div>';
                 hdr.insertAdjacentElement("afterend", box);
@@ -139,7 +148,7 @@ jobs:
                   if (!flt[i]) return; cur = i; var L = flt[i];
                   var objs = (L.objectives||[]).map(o => '<li>'+o+'</li>').join("");
                   var pits = (L.pitfalls||[]).map(p => '<li>'+p+'</li>').join("");
-                  rc.innerHTML = '<div><span class="mp-tag '+(L.provenance==="official"?"mp-off":"mp-ref")+'">'+(L.provenance==="official"?"Official Curriculum Register":"Reference Study Material")+'</span><span style="font-size:12px;color:#94a3b8;">'+(L.studyTime||"25 min")+'</span></div>' +
+                  rc.innerHTML = '<div><span class="mp-tag '+(L.provenance==="official"?"mp-off":"mp-ref")+'">'+(L.provenance==="official"?"Official Curriculum Register":"Reference Study Material")+'</span><span style="font-size:12px;color:#94a3b8;">'+(L.studyTime||"30 min")+'</span></div>' +
                     '<div style="color:#f4c95d;font-size:13px;font-weight:700;margin-top:4px;">'+L.academy+' · '+L.module+'</div>' +
                     '<h2 style="color:#fff;margin:6px 0 12px;font-size:20px;">'+L.title+'</h2>' +
                     (L.purpose?'<div class="mp-sec"><strong style="color:#f4c95d;">Purpose:</strong> '+L.purpose+'</div>':'') +
